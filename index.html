@@ -1,746 +1,2106 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#090909" />
-  <title>Sana Özel ❤️</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Gülbahar ❤️</title>
 
   <style>
-    :root{
-      --bg:#ffdbe8;
-      --card:rgba(255,255,255,.42);
-      --line:rgba(255,255,255,.35);
-      --text:#ffffff;
-      --soft:rgba(255,255,255,.88);
-      --red:#ff4f7a;
-      --rose:#ff82a7;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    *{
-      box-sizing:border-box;
-      margin:0;
-      padding:0;
-      -webkit-tap-highlight-color:transparent;
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: linear-gradient(135deg, #2b0014, #65002d, #1b0010);
+      color: white;
+      min-height: 100vh;
+      overflow-x: hidden;
     }
 
-    html,body{
-      width:100%;
-      height:100%;
-      overflow:hidden;
-      background:var(--bg);
-      color:var(--text);
-      font-family:Inter,"Segoe UI",Arial,sans-serif;
+    /* Kalpler */
+    .heart {
+      position: fixed;
+      bottom: -30px;
+      font-size: 22px;
+      animation: floatUp linear infinite;
+      opacity: 0.7;
+      z-index: 0;
     }
 
-    body{
-      background:
-        radial-gradient(circle at 20% 20%, rgba(255,255,255,.55), transparent 22%),
-        radial-gradient(circle at 80% 25%, rgba(255,214,228,.75), transparent 24%),
-        radial-gradient(circle at 50% 80%, rgba(255,190,210,.55), transparent 26%),
-        linear-gradient(180deg,#ffbdd3 0%, #ff9dbd 48%, #ffc9dc 100%);
-    }
-
-
-    body::before{
-      content:"❤️ 🌹 💖 🌷 ✨ 💕 🌹 💘 ✨ 🌸 ❤️ 💐 💞 🌹 ✨ 💝 🌷 ❤️ 💕 🌸 ✨";
-      position:fixed;
-      inset:0;
-      z-index:-2;
-      display:grid;
-      place-items:center;
-      padding:22px;
-      text-align:center;
-      font-size:30px;
-      line-height:2.15;
-      letter-spacing:12px;
-      opacity:.28;
-      pointer-events:none;
-      word-break:break-word;
-      overflow:hidden;
-      filter:drop-shadow(0 3px 6px rgba(255,255,255,.18));
-    }
-
-    body::after{
-      content:"";
-      position:fixed;
-      inset:0;
-      z-index:-1;
-      pointer-events:none;
-      background:
-        radial-gradient(circle at 10% 10%, rgba(255,255,255,.28), transparent 18%),
-        radial-gradient(circle at 90% 15%, rgba(255,255,255,.2), transparent 18%),
-        radial-gradient(circle at 20% 80%, rgba(255,255,255,.24), transparent 20%),
-        radial-gradient(circle at 80% 75%, rgba(255,255,255,.18), transparent 20%);
-    }
-
-    .app{
-      position:relative;
-      width:100%;
-      height:100svh;
-      overflow:hidden;
-      isolation:isolate;
-    }
-
-    .slides{
-      position:relative;
-      width:100%;
-      height:100%;
-    }
-
-    .slide{
-      position:absolute;
-      inset:0;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      padding:
-        max(20px, env(safe-area-inset-top))
-        18px
-        max(28px, env(safe-area-inset-bottom));
-      opacity:0;
-      visibility:hidden;
-      transform:translateX(34px);
-      transition:opacity .42s ease, transform .42s ease, visibility .42s;
-    }
-
-    .slide.active{
-      opacity:1;
-      visibility:visible;
-      transform:translateX(0);
-    }
-
-    .slide.exit{
-      opacity:0;
-      transform:translateX(-34px);
-    }
-
-    .card{
-      width:min(100%,520px);
-      max-height:calc(100svh - 46px);
-      overflow:auto;
-      padding:30px 22px 24px;
-      border-radius:28px;
-      border:1px solid var(--line);
-      background:rgba(255,255,255,.28);
-      box-shadow:0 26px 80px rgba(0,0,0,.45);
-      backdrop-filter:blur(18px);
-      -webkit-backdrop-filter:blur(18px);
-      text-align:center;
-    }
-
-    .intro-card{
-      width:min(100%,560px);
-      text-align:center;
-      padding:24px 18px;
-    }
-
-    .eyebrow{
-      margin-bottom:12px;
-      font-size:12px;
-      letter-spacing:3px;
-      text-transform:uppercase;
-      color:rgba(255,255,255,.6);
-    }
-
-    h1,h2{
-      line-height:1.06;
-      margin-bottom:16px;
-    }
-
-    h1{font-size:clamp(40px,11vw,72px);}
-    h2{font-size:clamp(30px,8vw,45px);}
-
-    p{
-      color:var(--soft);
-      font-size:clamp(16px,4.2vw,19px);
-      line-height:1.7;
-    }
-
-    .btn{
-      width:100%;
-      min-height:54px;
-      margin-top:24px;
-      border:0;
-      border-radius:999px;
-      padding:14px 20px;
-      background:rgba(255,255,255,.96);
-      color:#a13058;
-      font-size:17px;
-      font-weight:800;
-      cursor:pointer;
-      box-shadow:0 12px 28px rgba(0,0,0,.25);
-      transition:transform .18s ease;
-    }
-
-    .btn:active{transform:scale(.98);}
-
-    .quote-box{
-      margin:18px 0 4px;
-      padding:22px 18px;
-      border-radius:22px;
-      background:rgba(255,255,255,.96);
-      color:#8f2e55;
-      font-family:Georgia,serif;
-      font-size:clamp(21px,5.5vw,27px);
-      font-style:italic;
-      line-height:1.55;
-      box-shadow:0 18px 46px rgba(0,0,0,.28);
-    }
-
-    .quote-mark{
-      display:block;
-      color:var(--red);
-      font-size:42px;
-      line-height:.8;
-      margin-bottom:8px;
-      font-style:normal;
-    }
-
-    .photo{
-      width:100%;
-      aspect-ratio:4/5;
-      margin:16px 0 12px;
-      overflow:hidden;
-      border-radius:24px;
-      border:1px solid var(--line);
-      background:
-        radial-gradient(circle at 50% 35%, rgba(255,255,255,.45), transparent 22%),
-        linear-gradient(145deg,#ffc6d8,#ffacc8);
-      box-shadow:0 18px 50px rgba(0,0,0,.36);
-    }
-
-    .photo img{
-      width:100%;
-      height:100%;
-      object-fit:cover;
-      display:block;
-    }
-
-    .placeholder{
-      width:100%;
-      height:100%;
-      display:grid;
-      place-items:center;
-      padding:24px;
-      color:rgba(255,255,255,.65);
-      font-weight:700;
-      line-height:1.5;
-    }
-
-    .photo-label{
-      margin-top:8px;
-      color:rgba(255,255,255,.72);
-      font-size:15px;
-    }
-
-    .acrostic{
-      margin-top:18px;
-      display:grid;
-      gap:11px;
-      text-align:left;
-    }
-
-    .acro-line{
-      display:grid;
-      grid-template-columns:44px 1fr;
-      align-items:start;
-      gap:12px;
-      padding:14px 14px;
-      border-radius:18px;
-      background:rgba(255,255,255,.07);
-      border:1px solid rgba(255,255,255,.1);
-    }
-
-    .acro-letter{
-      display:grid;
-      place-items:center;
-      width:44px;
-      height:44px;
-      border-radius:14px;
-      background:var(--red);
-      color:#fff;
-      font-size:22px;
-      font-weight:900;
-      box-shadow:0 8px 22px rgba(229,9,20,.22);
-    }
-
-    .acro-text{
-      padding-top:3px;
-      color:rgba(255,255,255,.88);
-      font-size:16px;
-      line-height:1.5;
-    }
-
-
-    .acrostic.reveal .acro-line{
-      opacity:0;
-      transform:translateY(16px) scale(.98);
-      animation:acroReveal .58s ease forwards;
-    }
-
-    .acrostic.reveal .acro-line:nth-child(1){animation-delay:.12s;}
-    .acrostic.reveal .acro-line:nth-child(2){animation-delay:.72s;}
-    .acrostic.reveal .acro-line:nth-child(3){animation-delay:1.32s;}
-    .acrostic.reveal .acro-line:nth-child(4){animation-delay:1.92s;}
-    .acrostic.reveal .acro-line:nth-child(5){animation-delay:2.52s;}
-
-    @keyframes acroReveal{
-      0%{
-        opacity:0;
-        transform:translateY(16px) scale(.98);
-        filter:blur(4px);
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0;
       }
-      100%{
-        opacity:1;
-        transform:translateY(0) scale(1);
-        filter:blur(0);
+
+      20% {
+        opacity: 0.8;
+      }
+
+      100% {
+        transform: translateY(-110vh) scale(1.8);
+        opacity: 0;
       }
     }
 
-    .final-heart{
-      font-size:72px;
-      margin:8px 0 14px;
-      animation:heartBeat 1.5s ease-in-out infinite;
+    /* Açılış */
+    .opening {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 30px;
+      position: relative;
+      z-index: 2;
     }
 
-    @keyframes heartBeat{
-      0%,100%{transform:scale(1)}
-      50%{transform:scale(1.12)}
+    .opening-box {
+      max-width: 700px;
+      animation: fadeIn 2s ease;
     }
 
-    .final-message{
-      margin-top:18px;
-      padding:22px 18px;
-      border-radius:22px;
-      background:rgba(255,255,255,.96);
-      color:#8f2951;
-      font-size:clamp(22px,6vw,30px);
-      font-weight:900;
-      line-height:1.4;
+    .opening-box .small {
+      font-size: 18px;
+      letter-spacing: 3px;
+      opacity: 0.8;
+      margin-bottom: 25px;
     }
 
-    .progress-wrap{
-      position:fixed;
-      left:50%;
-      bottom:max(12px, env(safe-area-inset-bottom));
-      transform:translateX(-50%);
-      z-index:30;
-      width:min(72%,360px);
-      height:5px;
-      border-radius:99px;
-      background:rgba(255,255,255,.12);
-      overflow:hidden;
+    h1 {
+      font-size: clamp(45px, 10vw, 90px);
+      margin-bottom: 20px;
+      text-shadow: 0 0 25px rgba(255, 100, 170, 0.8);
     }
 
-    .progress{
-      height:100%;
-      width:0;
-      background:linear-gradient(90deg,#ff5f8c,#ff8eb0);
-      border-radius:99px;
-      transition:width .32s ease;
+    .subtitle {
+      font-size: clamp(20px, 5vw, 30px);
+      line-height: 1.6;
+      margin-bottom: 35px;
     }
 
-    .counter{
-      position:fixed;
-      top:max(14px, env(safe-area-inset-top));
-      right:15px;
-      z-index:30;
-      padding:7px 10px;
-      border-radius:999px;
-      background:rgba(255,255,255,.42);
-      border:1px solid rgba(255,255,255,.1);
-      font-size:12px;
-      color:#a3365e;
-      backdrop-filter:blur(8px);
+    .start-btn {
+      background: linear-gradient(45deg, #ff4f9a, #ff87bd);
+      color: white;
+      border: none;
+      padding: 16px 35px;
+      border-radius: 50px;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(255, 80, 160, 0.5);
+      transition: 0.3s;
     }
 
-    .music{
-      position:fixed;
-      top:max(14px, env(safe-area-inset-top));
-      left:15px;
-      z-index:30;
-      width:42px;
-      height:42px;
-      border:none;
-      border-radius:50%;
-      background:rgba(255,255,255,.92);
-      color:#a13058;
-      font-size:18px;
-      cursor:pointer;
-      box-shadow:0 8px 22px rgba(0,0,0,.25);
+    .start-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 40px rgba(255, 80, 160, 0.8);
     }
 
-
-    .sparkle-layer{
-      position:fixed;
-      inset:0;
-      pointer-events:none;
-      z-index:40;
-      overflow:hidden;
+    /* Ana içerik */
+    #content {
+      display: none;
+      position: relative;
+      z-index: 2;
     }
 
-    .sparkle{
-      position:absolute;
-      font-size:18px;
-      opacity:0;
-      animation:sparklePop .9s ease forwards;
-      filter:drop-shadow(0 0 10px rgba(255,255,255,.9));
+    section {
+      min-height: 100vh;
+      padding: 80px 25px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
     }
 
-    @keyframes sparklePop{
-      0%{
-        opacity:0;
-        transform:translateY(10px) scale(.4) rotate(0deg);
+    .title {
+      font-size: clamp(35px, 7vw, 60px);
+      margin-bottom: 25px;
+      color: #ff9ac5;
+      text-shadow: 0 0 20px rgba(255, 100, 170, 0.5);
+    }
+
+    .message {
+      max-width: 750px;
+      font-size: 22px;
+      line-height: 1.9;
+      color: #ffeaf3;
+    }
+
+    /* Fotoğraflar */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      width: 100%;
+      max-width: 950px;
+      margin-top: 40px;
+    }
+
+    .photo {
+      background: rgba(255,255,255,0.1);
+      padding: 10px;
+      border-radius: 20px;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.35);
+      transition: 0.4s;
+    }
+
+    .photo:hover {
+      transform: translateY(-10px) rotate(1deg);
+    }
+
+    .photo img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 15px;
+      display: block;
+    }
+
+    /* Son mesaj */
+    .final {
+      background: radial-gradient(circle, rgba(255,80,150,0.2), transparent 60%);
+    }
+
+    .final-message {
+      max-width: 800px;
+      font-size: clamp(24px, 5vw, 38px);
+      line-height: 1.7;
+    }
+
+    .name {
+      color: #ff8fbd;
+      font-size: clamp(45px, 9vw, 80px);
+      margin: 25px 0;
+      text-shadow: 0 0 30px rgba(255, 100, 170, 0.8);
+    }
+
+    .signature {
+      margin-top: 45px;
+      font-size: 20px;
+      opacity: 0.8;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
       }
-      35%{
-        opacity:1;
-        transform:translateY(0) scale(1) rotate(12deg);
-      }
-      100%{
-        opacity:0;
-        transform:translateY(-22px) scale(1.45) rotate(24deg);
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
       }
     }
 
-    .heart{
-      position:fixed;
-      bottom:-40px;
-      pointer-events:none;
-      z-index:-1;
-      animation:floatHeart linear forwards;
-    }
+    /* Mobil */
+    @media (max-width: 600px) {
+      section {
+        padding: 60px 20px;
+      }
 
-    @keyframes floatHeart{
-      0%{transform:translateY(0) rotate(0);opacity:0}
-      10%{opacity:.7}
-      100%{transform:translateY(-112vh) rotate(24deg);opacity:0}
-    }
+      .message {
+        font-size: 18px;
+      }
 
-    @media (max-height:690px){
-      .card{padding:22px 18px 20px;}
-      .photo{max-height:310px;}
-      p{line-height:1.55;}
-      .btn{margin-top:18px;}
+      .photo img {
+        height: 250px;
+      }
     }
   </style>
 </head>
 
 <body>
 
-  <!--
-    KİŞİSELLEŞTİRME
-    1) "SEVGİLİNİN ADI" yazılarını değiştir.
-    2) "ARKADAŞININ ADI" yazısını değiştir.
-    3) foto1.jpeg, foto2.jpeg, foto3.jpeg dosyalarını aynı klasöre koy.
-    4) İstersen muzik.mp3 ekle.
-    5) Akrostişi kızın gerçek adına göre daha sonra birlikte düzenleyebiliriz.
-  -->
+  <!-- Uçuşan kalpler -->
+  <div class="heart" style="left:10%; animation-duration:8s;">❤️</div>
+  <div class="heart" style="left:25%; animation-duration:11s;">💕</div>
+  <div class="heart" style="left:40%; animation-duration:9s;">💗</div>
+  <div class="heart" style="left:60%; animation-duration:13s;">❤️</div>
+  <div class="heart" style="left:75%; animation-duration:10s;">💖</div>
+  <div class="heart" style="left:90%; animation-duration:12s;">💕</div>
 
-  <audio id="bgMusic" loop>
-    <source src="muzik.mp3" type="audio/mpeg">
-  </audio>
+  <!-- Açılış -->
+  <div class="opening" id="opening">
+    <div class="opening-box">
 
-  <div class="app">
-    <div class="sparkle-layer" id="sparkleLayer"></div>
-    <button class="music" id="musicBtn" aria-label="Müziği aç veya kapat">♪</button>
-    <div class="counter" id="counter">1 / 7</div>
+      <div class="small">
+        SANA SÖYLEMEK İSTEDİĞİM BİR ŞEY VAR...
+      </div>
 
-    <div class="slides">
+      <h1>Gülbahar ❤️</h1>
 
-      <!-- 2: Güzel söz -->
-      <section class="slide active">
-        <div class="card">
-          <div class="eyebrow">Sana söylemek istediğim</div>
-          <h2>Bazen bir insan gelir…</h2>
+      <div class="subtitle">
+        Bu sayfayı sadece senin için hazırladım.
+      </div>
 
-          <div class="quote-box">
-            <span class="quote-mark">“</span>
-            Ve bütün sıradan günleri, hatırlamaya değer anılara dönüştürür.
-          </div>
+      <button class="start-btn" onclick="openSurprise()">
+        Sürprizi Aç 💕
+      </button>
 
-          <p style="margin-top:18px;">
-            Sen benim için tam olarak böylesin.
-          </p>
-
-          <button class="btn nextBtn">Devam Et ❤️</button>
-        </div>
-      </section>
-
-      <!-- 3: Fotoğraf 1 -->
-      <section class="slide">
-        <div class="card">
-          <div class="eyebrow">Bizden bir anı</div>
-          <h2>İyi ki tanışmışız</h2>
-
-          <div class="photo">
-            <img src="foto1.jpeg" alt="Birlikte fotoğraf 1"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
-            <div class="placeholder" style="display:none;">
-              Buraya foto1.jpeg gelecek 📷
-            </div>
-          </div>
-
-          <div class="photo-label">
-            Bazı anlar fotoğrafa sığar, hissettirdikleri sığmaz. ❤️
-          </div>
-
-          <button class="btn nextBtn">Devam Et ❤️</button>
-        </div>
-      </section>
-
-      <!-- 4: Fotoğraf 2 -->
-      <section class="slide">
-        <div class="card">
-          <div class="eyebrow">Bir başka güzel an</div>
-          <h2>Gülüşün yeter</h2>
-
-          <div class="photo">
-            <img src="foto2.jpeg" alt="Birlikte fotoğraf 2"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
-            <div class="placeholder" style="display:none;">
-              Buraya foto2.jpeg gelecek 📷
-            </div>
-          </div>
-
-          <div class="photo-label">
-            En sevdiğim manzaralardan biri: senin mutlu olduğun bir an.
-          </div>
-
-          <button class="btn nextBtn">Bir Sonraki ❤️</button>
-        </div>
-      </section>
-
-      <!-- 5: Fotoğraf 3 -->
-      <section class="slide">
-        <div class="card">
-          <div class="eyebrow">Daha nice anılara</div>
-          <h2>Hikâyemizin devamına…</h2>
-
-          <div class="photo">
-            <img src="foto3.jpeg" alt="Birlikte fotoğraf 3"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
-            <div class="placeholder" style="display:none;">
-              Buraya foto3.jpeg gelecek 📷
-            </div>
-          </div>
-
-          <div class="photo-label">
-            En güzel fotoğraflarımız henüz çekilmemiş olanlar olsun. ✨
-          </div>
-
-          <button class="btn nextBtn">Devam Et ❤️</button>
-        </div>
-      </section>
-
-      <!-- 6: Akrostiş -->
-      <section class="slide" id="acrosticSlide">
-        <div class="card">
-          <div class="eyebrow">Adına küçük bir dokunuş</div>
-          <h2>G ile başlayan bir akrostiş ❤️</h2>
-
-          <div class="acrostic" id="acrosticBox">
-            <div class="acro-line">
-              <div class="acro-letter">G</div>
-              <div class="acro-text">Gülüşün, en sıradan günü bile güzelleştirmeye yetiyor.</div>
-            </div>
-
-            <div class="acro-line">
-              <div class="acro-letter">Ü</div>
-              <div class="acro-text">Üzerimde bıraktığın en güzel iz, içtenliğin.</div>
-            </div>
-
-            <div class="acro-line">
-              <div class="acro-letter">Z</div>
-              <div class="acro-text">Zaman seninle geçince biraz daha hızlı, biraz daha güzel.</div>
-            </div>
-
-            <div class="acro-line">
-              <div class="acro-letter">E</div>
-              <div class="acro-text">En güzel tesadüflerden biri, yollarımızın kesişmesi.</div>
-            </div>
-
-            <div class="acro-line">
-              <div class="acro-letter">L</div>
-              <div class="acro-text">Layık olduğun bütün güzellikler hep seni bulsun.</div>
-            </div>
-          </div>
-
-          <button class="btn nextBtn">Devam Et ❤️</button>
-        </div>
-      </section>
-
-      <!-- 7: Güzel söz -->
-      <section class="slide">
-        <div class="card">
-          <div class="eyebrow">Sonlara yaklaşırken</div>
-          <h2>Bir şey daha…</h2>
-
-          <div class="quote-box">
-            <span class="quote-mark">“</span>
-            Seni sevmek, hayatın güzel tarafını biraz daha fazla görmek gibi.
-          </div>
-
-          <p style="margin-top:18px;">
-            Ve ben bu güzel tarafı seninle paylaşmayı seviyorum.
-          </p>
-
-          <button class="btn nextBtn">Son Sürpriz ❤️</button>
-        </div>
-      </section>
-
-      <!-- 8: Final -->
-      <section class="slide">
-        <div class="card">
-          <div class="eyebrow">Sadece senin için</div>
-          <div class="final-heart">❤️</div>
-          <h2>SEVGİLİNİN ADI</h2>
-
-          <div class="final-message">
-            İyi ki varsın.<br>
-            İyi ki hayatımdasın.<br>
-            İyi ki sen. ❤️
-          </div>
-
-          <p style="margin-top:20px;">
-            — ARKADAŞININ ADI
-          </p>
-
-          <button class="btn" id="restartBtn">Baştan İzle ↻</button>
-        </div>
-      </section>
-
-    </div>
-
-    <div class="progress-wrap">
-      <div class="progress" id="progress"></div>
     </div>
   </div>
 
+
+  <!-- Ana içerik -->
+  <div id="content">
+
+    <!-- İlk mesaj -->
+    <section>
+
+      <div class="title">
+        İyi ki varsın... ❤️
+      </div>
+
+      <div class="message">
+        Bazen bazı insanlara ne kadar değer verdiğini
+        kelimelerle anlatmak yetmez.
+
+        <br><br>
+
+        Ama bugün içimden geldi ve sana söylemek istedim...
+
+        <br><br>
+
+        <strong>
+          İyi ki varsın Gülbahar.
+          İyi ki hayatımdasın.
+        </strong>
+      </div>
+
+    </section>
+
+
+    <!-- Fotoğraflar -->
+    <section>
+
+      <div class="title">
+        Birlikte Güzel Anılar... 📸
+      </div>
+
+      <div class="message">
+        Bu fotoğraflar belki sadece birer fotoğraf...
+        Ama benim için her birinin ayrı bir anlamı var. ❤️
+      </div>
+
+      <div class="gallery">
+
+        <div class="photo">
+          <img src="foto1.jpg" alt="Gülbahar ile güzel bir anı">
+        </div>
+
+        <div class="photo">
+          <img src="foto2.jpg" alt="Güzel bir anı">
+        </div>
+
+        <div class="photo">
+          <img src="foto3.jpg" alt="Birlikte güzel bir an">
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- Duygusal bölüm -->
+    <section>
+
+      <div class="title">
+        Çünkü... 💗
+      </div>
+
+      <div class="message">
+
+        Hayatımıza giren herkesin bir sebebi vardır.
+
+        <br><br>
+
+        Bazıları gelir ve geçer...
+
+        <br>
+
+        Bazıları ise hayatımızda güzel bir iz bırakır.
+
+        <br><br>
+
+        Sen benim için o güzel izlerden birisin.
+
+        <br><br>
+
+        Varlığınla, gülüşünle, güzel kalbinle
+        hayatımı güzelleştirdiğin için teşekkür ederim.
+
+      </div>
+
+    </section>
+
+
+    <!-- Final -->
+    <section class="final">
+
+      <div class="final-message">
+
+        <div class="name">
+          Gülbahar ❤️
+        </div>
+
+        <p>
+          İyi ki varsınnn...
+        </p>
+
+        <p>
+          İyi ki hayatımdasın.
+        </p>
+
+        <p>
+          İyi ki benim en güzel "iyikim"sın. 🥹❤️
+        </p>
+
+        <div class="signature">
+          Bu küçük sürpriz sadece içimden geldiği için... ❤️
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+
   <script>
-    const slides = [...document.querySelectorAll(".slide")];
-    const nextButtons = [...document.querySelectorAll(".nextBtn")];
-    const progress = document.getElementById("progress");
-    const counter = document.getElementById("counter");
-    const restartBtn = document.getElementById("restartBtn");
-    const acrosticSlide = document.getElementById("acrosticSlide");
-    const acrosticBox = document.getElementById("acrosticBox");
 
-    const sparkleLayer = document.getElementById("sparkleLayer");
-    const music = document.getElementById("bgMusic");
-    const musicBtn = document.getElementById("musicBtn");
+    function openSurprise() {
 
-    let current = 0;
-    let musicPlaying = false;
+      document.getElementById("opening").style.display = "none";
 
+      document.getElementById("content").style.display = "block";
 
-    function createSparkle(x, y){
-      if(!sparkleLayer) return;
-      const sparkle = document.createElement("div");
-      sparkle.className = "sparkle";
-      sparkle.textContent = ["✨","💖","💕","🌹","💫"][Math.floor(Math.random() * 5)];
-      sparkle.style.left = x + "px";
-      sparkle.style.top = y + "px";
-      sparkle.style.fontSize = (14 + Math.random() * 16) + "px";
-      sparkleLayer.appendChild(sparkle);
-      setTimeout(() => sparkle.remove(), 950);
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
     }
 
-    function sparkleBurst(){
-      const width = window.innerWidth;
-      const height = window.innerHeight;
-      for(let i = 0; i < 24; i++){
-        setTimeout(() => {
-          createSparkle(
-            Math.random() * width,
-            80 + Math.random() * (height - 160)
-          );
-        }, i * 22);
-      }
-    }
+    // Daha fazla uçuşan kalp oluştur
+    function createHeart() {
 
-    function updateUI(){
-      counter.textContent = `${current + 1} / ${slides.length}`;
-      progress.style.width = `${((current + 1) / slides.length) * 100}%`;
-    }
-
-    function showSlide(index){
-      if(index < 0 || index >= slides.length) return;
-
-      const old = slides[current];
-      old.classList.remove("active");
-      old.classList.add("exit");
-
-      setTimeout(() => old.classList.remove("exit"), 450);
-
-      current = index;
-      slides[current].classList.add("active");
-      sparkleBurst();
-
-      if (slides[current] === acrosticSlide && acrosticBox) {
-        acrosticBox.classList.remove("reveal");
-        void acrosticBox.offsetWidth;
-        acrosticBox.classList.add("reveal");
-      }
-
-      updateUI();
-
-      if(current === slides.length - 1){
-        burstHearts();
-      }
-    }
-
-    nextButtons.forEach(btn => {
-      btn.addEventListener("click", () => showSlide(current + 1));
-    });
-
-    restartBtn.addEventListener("click", () => {
-      slides[current].classList.remove("active");
-      current = 0;
-      slides[current].classList.add("active");
-      if (acrosticBox) acrosticBox.classList.remove("reveal");
-      sparkleBurst();
-      updateUI();
-    });
-
-    musicBtn.addEventListener("click", async () => {
-      try{
-        if(!musicPlaying){
-          await music.play();
-          musicPlaying = true;
-          musicBtn.textContent = "❚❚";
-        }else{
-          music.pause();
-          musicPlaying = false;
-          musicBtn.textContent = "♪";
-        }
-      }catch(e){
-        alert("Müzik için aynı klasöre muzik.mp3 ekleyebilirsin.");
-      }
-    });
-
-    function createHeart(){
       const heart = document.createElement("div");
+
       heart.className = "heart";
-      heart.textContent = Math.random() > .5 ? "❤️" : "💕";
-      heart.style.left = Math.random() * 100 + "vw";
-      heart.style.fontSize = (15 + Math.random() * 23) + "px";
-      heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+
+      const hearts = ["❤️", "💕", "💗", "💖", "💓"];
+
+      heart.innerHTML =
+        hearts[Math.floor(Math.random() * hearts.length)];
+
+      heart.style.left =
+        Math.random() * 100 + "%";
+
+      heart.style.animationDuration =
+        (6 + Math.random() * 8) + "s";
+
+      heart.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
       document.body.appendChild(heart);
-      setTimeout(() => heart.remove(), 7600);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 14000);
     }
 
-    function burstHearts(){
-      for(let i = 0; i < 26; i++){
-        setTimeout(createHeart, i * 70);
+    setInterval(createHeart, 900);
+
+  </script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Gülbahar ❤️</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: linear-gradient(135deg, #2b0014, #65002d, #1b0010);
+      color: white;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Kalpler */
+    .heart {
+      position: fixed;
+      bottom: -30px;
+      font-size: 22px;
+      animation: floatUp linear infinite;
+      opacity: 0.7;
+      z-index: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+      }
+
+      20% {
+        opacity: 0.8;
+      }
+
+      100% {
+        transform: translateY(-110vh) scale(1.8);
+        opacity: 0;
       }
     }
 
-    setInterval(() => {
-      if(document.visibilityState === "visible") createHeart();
-    }, 2400);
+    /* Açılış */
+    .opening {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 30px;
+      position: relative;
+      z-index: 2;
+    }
 
-    updateUI();
+    .opening-box {
+      max-width: 700px;
+      animation: fadeIn 2s ease;
+    }
+
+    .opening-box .small {
+      font-size: 18px;
+      letter-spacing: 3px;
+      opacity: 0.8;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-size: clamp(45px, 10vw, 90px);
+      margin-bottom: 20px;
+      text-shadow: 0 0 25px rgba(255, 100, 170, 0.8);
+    }
+
+    .subtitle {
+      font-size: clamp(20px, 5vw, 30px);
+      line-height: 1.6;
+      margin-bottom: 35px;
+    }
+
+    .start-btn {
+      background: linear-gradient(45deg, #ff4f9a, #ff87bd);
+      color: white;
+      border: none;
+      padding: 16px 35px;
+      border-radius: 50px;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(255, 80, 160, 0.5);
+      transition: 0.3s;
+    }
+
+    .start-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 40px rgba(255, 80, 160, 0.8);
+    }
+
+    /* Ana içerik */
+    #content {
+      display: none;
+      position: relative;
+      z-index: 2;
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 80px 25px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .title {
+      font-size: clamp(35px, 7vw, 60px);
+      margin-bottom: 25px;
+      color: #ff9ac5;
+      text-shadow: 0 0 20px rgba(255, 100, 170, 0.5);
+    }
+
+    .message {
+      max-width: 750px;
+      font-size: 22px;
+      line-height: 1.9;
+      color: #ffeaf3;
+    }
+
+    /* Fotoğraflar */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      width: 100%;
+      max-width: 950px;
+      margin-top: 40px;
+    }
+
+    .photo {
+      background: rgba(255,255,255,0.1);
+      padding: 10px;
+      border-radius: 20px;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.35);
+      transition: 0.4s;
+    }
+
+    .photo:hover {
+      transform: translateY(-10px) rotate(1deg);
+    }
+
+    .photo img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 15px;
+      display: block;
+    }
+
+    /* Son mesaj */
+    .final {
+      background: radial-gradient(circle, rgba(255,80,150,0.2), transparent 60%);
+    }
+
+    .final-message {
+      max-width: 800px;
+      font-size: clamp(24px, 5vw, 38px);
+      line-height: 1.7;
+    }
+
+    .name {
+      color: #ff8fbd;
+      font-size: clamp(45px, 9vw, 80px);
+      margin: 25px 0;
+      text-shadow: 0 0 30px rgba(255, 100, 170, 0.8);
+    }
+
+    .signature {
+      margin-top: 45px;
+      font-size: 20px;
+      opacity: 0.8;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Mobil */
+    @media (max-width: 600px) {
+      section {
+        padding: 60px 20px;
+      }
+
+      .message {
+        font-size: 18px;
+      }
+
+      .photo img {
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Uçuşan kalpler -->
+  <div class="heart" style="left:10%; animation-duration:8s;">❤️</div>
+  <div class="heart" style="left:25%; animation-duration:11s;">💕</div>
+  <div class="heart" style="left:40%; animation-duration:9s;">💗</div>
+  <div class="heart" style="left:60%; animation-duration:13s;">❤️</div>
+  <div class="heart" style="left:75%; animation-duration:10s;">💖</div>
+  <div class="heart" style="left:90%; animation-duration:12s;">💕</div>
+
+  <!-- Açılış -->
+  <div class="opening" id="opening">
+    <div class="opening-box">
+
+      <div class="small">
+        SANA SÖYLEMEK İSTEDİĞİM BİR ŞEY VAR...
+      </div>
+
+      <h1>Gülbahar ❤️</h1>
+
+      <div class="subtitle">
+        Bu sayfayı sadece senin için hazırladım.
+      </div>
+
+      <button class="start-btn" onclick="openSurprise()">
+        Sürprizi Aç 💕
+      </button>
+
+    </div>
+  </div>
+
+
+  <!-- Ana içerik -->
+  <div id="content">
+
+    <!-- İlk mesaj -->
+    <section>
+
+      <div class="title">
+        İyi ki varsın... ❤️
+      </div>
+
+      <div class="message">
+        Bazen bazı insanlara ne kadar değer verdiğini
+        kelimelerle anlatmak yetmez.
+
+        <br><br>
+
+        Ama bugün içimden geldi ve sana söylemek istedim...
+
+        <br><br>
+
+        <strong>
+          İyi ki varsın Gülbahar.
+          İyi ki hayatımdasın.
+        </strong>
+      </div>
+
+    </section>
+
+
+    <!-- Fotoğraflar -->
+    <section>
+
+      <div class="title">
+        Birlikte Güzel Anılar... 📸
+      </div>
+
+      <div class="message">
+        Bu fotoğraflar belki sadece birer fotoğraf...
+        Ama benim için her birinin ayrı bir anlamı var. ❤️
+      </div>
+
+      <div class="gallery">
+
+        <div class="photo">
+          <img src="foto1.jpg" alt="Gülbahar ile güzel bir anı">
+        </div>
+
+        <div class="photo">
+          <img src="foto2.jpg" alt="Güzel bir anı">
+        </div>
+
+        <div class="photo">
+          <img src="foto3.jpg" alt="Birlikte güzel bir an">
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- Duygusal bölüm -->
+    <section>
+
+      <div class="title">
+        Çünkü... 💗
+      </div>
+
+      <div class="message">
+
+        Hayatımıza giren herkesin bir sebebi vardır.
+
+        <br><br>
+
+        Bazıları gelir ve geçer...
+
+        <br>
+
+        Bazıları ise hayatımızda güzel bir iz bırakır.
+
+        <br><br>
+
+        Sen benim için o güzel izlerden birisin.
+
+        <br><br>
+
+        Varlığınla, gülüşünle, güzel kalbinle
+        hayatımı güzelleştirdiğin için teşekkür ederim.
+
+      </div>
+
+    </section>
+
+
+    <!-- Final -->
+    <section class="final">
+
+      <div class="final-message">
+
+        <div class="name">
+          Gülbahar ❤️
+        </div>
+
+        <p>
+          İyi ki varsınnn...
+        </p>
+
+        <p>
+          İyi ki hayatımdasın.
+        </p>
+
+        <p>
+          İyi ki benim en güzel "iyikim"sın. 🥹❤️
+        </p>
+
+        <div class="signature">
+          Bu küçük sürpriz sadece içimden geldiği için... ❤️
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+
+  <script>
+
+    function openSurprise() {
+
+      document.getElementById("opening").style.display = "none";
+
+      document.getElementById("content").style.display = "block";
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+    }
+
+    // Daha fazla uçuşan kalp oluştur
+    function createHeart() {
+
+      const heart = document.createElement("div");
+
+      heart.className = "heart";
+
+      const hearts = ["❤️", "💕", "💗", "💖", "💓"];
+
+      heart.innerHTML =
+        hearts[Math.floor(Math.random() * hearts.length)];
+
+      heart.style.left =
+        Math.random() * 100 + "%";
+
+      heart.style.animationDuration =
+        (6 + Math.random() * 8) + "s";
+
+      heart.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 14000);
+    }
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Gülbahar ❤️</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: linear-gradient(135deg, #2b0014, #65002d, #1b0010);
+      color: white;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Kalpler */
+    .heart {
+      position: fixed;
+      bottom: -30px;
+      font-size: 22px;
+      animation: floatUp linear infinite;
+      opacity: 0.7;
+      z-index: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+      }
+
+      20% {
+        opacity: 0.8;
+      }
+
+      100% {
+        transform: translateY(-110vh) scale(1.8);
+        opacity: 0;
+      }
+    }
+
+    /* Açılış */
+    .opening {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 30px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .opening-box {
+      max-width: 700px;
+      animation: fadeIn 2s ease;
+    }
+
+    .opening-box .small {
+      font-size: 18px;
+      letter-spacing: 3px;
+      opacity: 0.8;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-size: clamp(45px, 10vw, 90px);
+      margin-bottom: 20px;
+      text-shadow: 0 0 25px rgba(255, 100, 170, 0.8);
+    }
+
+    .subtitle {
+      font-size: clamp(20px, 5vw, 30px);
+      line-height: 1.6;
+      margin-bottom: 35px;
+    }
+
+    .start-btn {
+      background: linear-gradient(45deg, #ff4f9a, #ff87bd);
+      color: white;
+      border: none;
+      padding: 16px 35px;
+      border-radius: 50px;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(255, 80, 160, 0.5);
+      transition: 0.3s;
+    }
+
+    .start-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 40px rgba(255, 80, 160, 0.8);
+    }
+
+    /* Ana içerik */
+    #content {
+      display: none;
+      position: relative;
+      z-index: 2;
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 80px 25px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .title {
+      font-size: clamp(35px, 7vw, 60px);
+      margin-bottom: 25px;
+      color: #ff9ac5;
+      text-shadow: 0 0 20px rgba(255, 100, 170, 0.5);
+    }
+
+    .message {
+      max-width: 750px;
+      font-size: 22px;
+      line-height: 1.9;
+      color: #ffeaf3;
+    }
+
+    /* Fotoğraflar */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      width: 100%;
+      max-width: 950px;
+      margin-top: 40px;
+    }
+
+    .photo {
+      background: rgba(255,255,255,0.1);
+      padding: 10px;
+      border-radius: 20px;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.35);
+      transition: 0.4s;
+    }
+
+    .photo:hover {
+      transform: translateY(-10px) rotate(1deg);
+    }
+
+    .photo img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 15px;
+      display: block;
+    }
+
+    /* Son mesaj */
+    .final {
+      background: radial-gradient(circle, rgba(255,80,150,0.2), transparent 60%);
+    }
+
+    .final-message {
+      max-width: 800px;
+      font-size: clamp(24px, 5vw, 38px);
+      line-height: 1.7;
+    }
+
+    .name {
+      color: #ff8fbd;
+      font-size: clamp(45px, 9vw, 80px);
+      margin: 25px 0;
+      text-shadow: 0 0 30px rgba(255, 100, 170, 0.8);
+    }
+
+    .signature {
+      margin-top: 45px;
+      font-size: 20px;
+      opacity: 0.8;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Mobil */
+    @media (max-width: 600px) {
+      section {
+        padding: 60px 20px;
+      }
+
+      .message {
+        font-size: 18px;
+      }
+
+      .photo img {
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Uçuşan kalpler -->
+  <div class="heart" style="left:10%; animation-duration:8s;">❤️</div>
+  <div class="heart" style="left:25%; animation-duration:11s;">💕</div>
+  <div class="heart" style="left:40%; animation-duration:9s;">💗</div>
+  <div class="heart" style="left:60%; animation-duration:13s;">❤️</div>
+  <div class="heart" style="left:75%; animation-duration:10s;">💖</div>
+  <div class="heart" style="left:90%; animation-duration:12s;">💕</div>
+
+  <!-- Açılış -->
+  <div class="opening" id="opening">
+    <div class="opening-box">
+
+      <div class="small">
+        SANA SÖYLEMEK İSTEDİĞİM BİR ŞEY VAR...
+      </div>
+
+      <h1>Gülbahar ❤️</h1>
+
+      <div class="subtitle">
+        Bu sayfayı sadece senin için hazırladım.
+      </div>
+
+      <button class="start-btn" onclick="openSurprise()">
+        Sürprizi Aç 💕
+      </button>
+
+    </div>
+  </div>
+
+
+  <!-- Ana içerik -->
+  <div id="content">
+
+    <!-- İlk mesaj -->
+    <section>
+
+      <div class="title">
+        İyi ki varsın... ❤️
+      </div>
+
+      <div class="message">
+        Bazen bazı insanlara ne kadar değer verdiğini
+        kelimelerle anlatmak yetmez.
+
+        <br><br>
+
+        Ama bugün içimden geldi ve sana söylemek istedim...
+
+        <br><br>
+
+        <strong>
+          İyi ki varsın Gülbahar.
+          İyi ki hayatımdasın.
+        </strong>
+      </div>
+
+    </section>
+
+
+    <!-- Fotoğraflar -->
+    <section>
+
+      <div class="title">
+        Birlikte Güzel Anılar... 📸
+      </div>
+
+      <div class="message">
+        Bu fotoğraflar belki sadece birer fotoğraf...
+        Ama benim için her birinin ayrı bir anlamı var. ❤️
+      </div>
+
+      <div class="gallery">
+
+        <div class="photo">
+          <img src="foto1.jpg" alt="Gülbahar ile güzel bir anı">
+        </div>
+
+        <div class="photo">
+          <img src="foto2.jpg" alt="Güzel bir anı">
+        </div>
+
+        <div class="photo">
+          <img src="foto3.jpg" alt="Birlikte güzel bir an">
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- Duygusal bölüm -->
+    <section>
+
+      <div class="title">
+        Çünkü... 💗
+      </div>
+
+      <div class="message">
+
+        Hayatımıza giren herkesin bir sebebi vardır.
+
+        <br><br>
+
+        Bazıları gelir ve geçer...
+
+        <br>
+
+        Bazıları ise hayatımızda güzel bir iz bırakır.
+
+        <br><br>
+
+        Sen benim için o güzel izlerden birisin.
+
+        <br><br>
+
+        Varlığınla, gülüşünle, güzel kalbinle
+        hayatımı güzelleştirdiğin için teşekkür ederim.
+
+      </div>
+
+    </section>
+
+
+    <!-- Final -->
+    <section class="final">
+
+      <div class="final-message">
+
+        <div class="name">
+          Gülbahar ❤️
+        </div>
+
+        <p>
+          İyi ki varsınnn...
+        </p>
+
+        <p>
+          İyi ki hayatımdasın.
+        </p>
+
+        <p>
+          İyi ki benim en güzel "iyikim"sın. 🥹❤️
+        </p>
+
+        <div class="signature">
+          Bu küçük sürpriz sadece içimden geldiği için... ❤️
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+
+  <script>
+
+    function openSurprise() {
+
+      document.getElementById("opening").style.display = "none";
+
+      document.getElementById("content").style.display = "block";
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+    }
+
+    // Daha fazla uçuşan kalp oluştur
+    function createHeart() {
+
+      const heart = document.createElement("div");
+
+      heart.className = "heart";
+
+      const hearts = ["❤️", "💕", "💗", "💖", "💓"];
+
+      heart.innerHTML =
+        hearts[Math.floor(Math.random() * hearts.length)];
+
+      heart.style.left =
+        Math.random() * 100 + "%";
+
+      heart.style.animationDuration =
+        (6 + Math.random() * 8) + "s";
+
+      heart.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 14000);
+    }
+
+    setInterval(createHeart, 900);
+
   </script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Gülbahar ❤️</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: linear-gradient(135deg, #2b0014, #65002d, #1b0010);
+      color: white;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Kalpler */
+    .heart {
+      position: fixed;
+      bottom: -30px;
+      font-size: 22px;
+      animation: floatUp linear infinite;
+      opacity: 0.7;
+      z-index: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+      }
+
+      20% {
+        opacity: 0.8;
+      }
+
+      100% {
+        transform: translateY(-110vh) scale(1.8);
+        opacity: 0;
+      }
+    }
+
+    /* Açılış */
+    .opening {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 30px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .opening-box {
+      max-width: 700px;
+      animation: fadeIn 2s ease;
+    }
+
+    .opening-box .small {
+      font-size: 18px;
+      letter-spacing: 3px;
+      opacity: 0.8;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-size: clamp(45px, 10vw, 90px);
+      margin-bottom: 20px;
+      text-shadow: 0 0 25px rgba(255, 100, 170, 0.8);
+    }
+
+    .subtitle {
+      font-size: clamp(20px, 5vw, 30px);
+      line-height: 1.6;
+      margin-bottom: 35px;
+    }
+
+    .start-btn {
+      background: linear-gradient(45deg, #ff4f9a, #ff87bd);
+      color: white;
+      border: none;
+      padding: 16px 35px;
+      border-radius: 50px;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(255, 80, 160, 0.5);
+      transition: 0.3s;
+    }
+
+    .start-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 40px rgba(255, 80, 160, 0.8);
+    }
+
+    /* Ana içerik */
+    #content {
+      display: none;
+      position: relative;
+      z-index: 2;
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 80px 25px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .title {
+      font-size: clamp(35px, 7vw, 60px);
+      margin-bottom: 25px;
+      color: #ff9ac5;
+      text-shadow: 0 0 20px rgba(255, 100, 170, 0.5);
+    }
+
+    .message {
+      max-width: 750px;
+      font-size: 22px;
+      line-height: 1.9;
+      color: #ffeaf3;
+    }
+
+    /* Fotoğraflar */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      width: 100%;
+      max-width: 950px;
+      margin-top: 40px;
+    }
+
+    .photo {
+      background: rgba(255,255,255,0.1);
+      padding: 10px;
+      border-radius: 20px;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.35);
+      transition: 0.4s;
+    }
+
+    .photo:hover {
+      transform: translateY(-10px) rotate(1deg);
+    }
+
+    .photo img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 15px;
+      display: block;
+    }
+
+    /* Son mesaj */
+    .final {
+      background: radial-gradient(circle, rgba(255,80,150,0.2), transparent 60%);
+    }
+
+    .final-message {
+      max-width: 800px;
+      font-size: clamp(24px, 5vw, 38px);
+      line-height: 1.7;
+    }
+
+    .name {
+      color: #ff8fbd;
+      font-size: clamp(45px, 9vw, 80px);
+      margin: 25px 0;
+      text-shadow: 0 0 30px rgba(255, 100, 170, 0.8);
+    }
+
+    .signature {
+      margin-top: 45px;
+      font-size: 20px;
+      opacity: 0.8;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Mobil */
+    @media (max-width: 600px) {
+      section {
+        padding: 60px 20px;
+      }
+
+      .message {
+        font-size: 18px;
+      }
+
+      .photo img {
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Uçuşan kalpler -->
+  <div class="heart" style="left:10%; animation-duration:8s;">❤️</div>
+  <div class="heart" style="left:25%; animation-duration:11s;">💕</div>
+  <div class="heart" style="left:40%; animation-duration:9s;">💗</div>
+  <div class="heart" style="left:60%; animation-duration:13s;">❤️</div>
+  <div class="heart" style="left:75%; animation-duration:10s;">💖</div>
+  <div class="heart" style="left:90%; animation-duration:12s;">💕</div>
+
+  <!-- Açılış -->
+  <div class="opening" id="opening">
+    <div class="opening-box">
+
+      <div class="small">
+        SANA SÖYLEMEK İSTEDİĞİM BİR ŞEY VAR...
+      </div>
+
+      <h1>Gülbahar ❤️</h1>
+
+      <div class="subtitle">
+        Bu sayfayı sadece senin için hazırladım.
+      </div>
+
+      <button class="start-btn" onclick="openSurprise()">
+        Sürprizi Aç 💕
+      </button>
+
+    </div>
+  </div>
+
+
+  <!-- Ana içerik -->
+  <div id="content">
+
+    <!-- İlk mesaj -->
+    <section>
+
+      <div class="title">
+        İyi ki varsın... ❤️
+      </div>
+
+      <div class="message">
+        Bazen bazı insanlara ne kadar değer verdiğini
+        kelimelerle anlatmak yetmez.
+
+        <br><br>
+
+        Ama bugün içimden geldi ve sana söylemek istedim...
+
+        <br><br>
+
+        <strong>
+          İyi ki varsın Gülbahar.
+          İyi ki hayatımdasın.
+        </strong>
+      </div>
+
+    </section>
+
+
+    <!-- Fotoğraflar -->
+    <section>
+
+      <div class="title">
+        Birlikte Güzel Anılar... 📸
+      </div>
+
+      <div class="message">
+        Bu fotoğraflar belki sadece birer fotoğraf...
+        Ama benim için her birinin ayrı bir anlamı var. ❤️
+      </div>
+
+      <div class="gallery">
+
+        <div class="photo">
+          <img src="foto1.jpg" alt="Gülbahar ile güzel bir anı">
+        </div>
+
+        <div class="photo">
+          <img src="foto2.jpg" alt="Güzel bir anı">
+        </div>
+
+        <div class="photo">
+          <img src="foto3.jpg" alt="Birlikte güzel bir an">
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- Duygusal bölüm -->
+    <section>
+
+      <div class="title">
+        Çünkü... 💗
+      </div>
+
+      <div class="message">
+
+        Hayatımıza giren herkesin bir sebebi vardır.
+
+        <br><br>
+
+        Bazıları gelir ve geçer...
+
+        <br>
+
+        Bazıları ise hayatımızda güzel bir iz bırakır.
+
+        <br><br>
+
+        Sen benim için o güzel izlerden birisin.
+
+        <br><br>
+
+        Varlığınla, gülüşünle, güzel kalbinle
+        hayatımı güzelleştirdiğin için teşekkür ederim.
+
+      </div>
+
+    </section>
+
+
+    <!-- Final -->
+    <section class="final">
+
+      <div class="final-message">
+
+        <div class="name">
+          Gülbahar ❤️
+        </div>
+
+        <p>
+          İyi ki varsınnn...
+        </p>
+
+        <p>
+          İyi ki hayatımdasın.
+        </p>
+
+        <p>
+          İyi ki benim en güzel "iyikim"sın. 🥹❤️
+        </p>
+
+        <div class="signature">
+          Bu küçük sürpriz sadece içimden geldiği için... ❤️
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+
+  <script>
+
+    function openSurprise() {
+
+      document.getElementById("opening").style.display = "none";
+
+      document.getElementById("content").style.display = "block";
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+    }
+
+    // Daha fazla uçuşan kalp oluştur
+    function createHeart() {
+
+      const heart = document.createElement("div");
+
+      heart.className = "heart";
+
+      const hearts = ["❤️", "💕", "💗", "💖", "💓"];
+
+      heart.innerHTML =
+        hearts[Math.floor(Math.random() * hearts.length)];
+
+      heart.style.left =
+        Math.random() * 100 + "%";
+
+      heart.style.animationDuration =
+        (6 + Math.random() * 8) + "s";
+
+      heart.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 14000);
+    }
+
+    setInterval(createHeart, 900);
+
+  </script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Gülbahar ❤️</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: linear-gradient(135deg, #2b0014, #65002d, #1b0010);
+      color: white;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Kalpler */
+    .heart {
+      position: fixed;
+      bottom: -30px;
+      font-size: 22px;
+      animation: floatUp linear infinite;
+      opacity: 0.7;
+      z-index: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+      }
+
+      20% {
+        opacity: 0.8;
+      }
+
+      100% {
+        transform: translateY(-110vh) scale(1.8);
+        opacity: 0;
+      }
+    }
+
+    /* Açılış */
+    .opening {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 30px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .opening-box {
+      max-width: 700px;
+      animation: fadeIn 2s ease;
+    }
+
+    .opening-box .small {
+      font-size: 18px;
+      letter-spacing: 3px;
+      opacity: 0.8;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-size: clamp(45px, 10vw, 90px);
+      margin-bottom: 20px;
+      text-shadow: 0 0 25px rgba(255, 100, 170, 0.8);
+    }
+
+    .subtitle {
+      font-size: clamp(20px, 5vw, 30px);
+      line-height: 1.6;
+      margin-bottom: 35px;
+    }
+
+    .start-btn {
+      background: linear-gradient(45deg, #ff4f9a, #ff87bd);
+      color: white;
+      border: none;
+      padding: 16px 35px;
+      border-radius: 50px;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(255, 80, 160, 0.5);
+      transition: 0.3s;
+    }
+
+    .start-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 40px rgba(255, 80, 160, 0.8);
+    }
+
+    /* Ana içerik */
+    #content {
+      display: none;
+      position: relative;
+      z-index: 2;
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 80px 25px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .title {
+      font-size: clamp(35px, 7vw, 60px);
+      margin-bottom: 25px;
+      color: #ff9ac5;
+      text-shadow: 0 0 20px rgba(255, 100, 170, 0.5);
+    }
+
+    .message {
+      max-width: 750px;
+      font-size: 22px;
+      line-height: 1.9;
+      color: #ffeaf3;
+    }
+
+    /* Fotoğraflar */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      width: 100%;
+      max-width: 950px;
+      margin-top: 40px;
+    }
+
+    .photo {
+      background: rgba(255,255,255,0.1);
+      padding: 10px;
+      border-radius: 20px;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.35);
+      transition: 0.4s;
+    }
+
+    .photo:hover {
+      transform: translateY(-10px) rotate(1deg);
+    }
+
+    .photo img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 15px;
+      display: block;
+    }
+
+    /* Son mesaj */
+    .final {
+      background: radial-gradient(circle, rgba(255,80,150,0.2), transparent 60%);
+    }
+
+    .final-message {
+      max-width: 800px;
+      font-size: clamp(24px, 5vw, 38px);
+      line-height: 1.7;
+    }
+
+    .name {
+      color: #ff8fbd;
+      font-size: clamp(45px, 9vw, 80px);
+      margin: 25px 0;
+      text-shadow: 0 0 30px rgba(255, 100, 170, 0.8);
+    }
+
+    .signature {
+      margin-top: 45px;
+      font-size: 20px;
+      opacity: 0.8;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Mobil */
+    @media (max-width: 600px) {
+      section {
+        padding: 60px 20px;
+      }
+
+      .message {
+        font-size: 18px;
+      }
+
+      .photo img {
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Uçuşan kalpler -->
+  <div class="heart" style="left:10%; animation-duration:8s;">❤️</div>
+  <div class="heart" style="left:25%; animation-duration:11s;">💕</div>
+  <div class="heart" style="left:40%; animation-duration:9s;">💗</div>
+  <div class="heart" style="left:60%; animation-duration:13s;">❤️</div>
+  <div class="heart" style="left:75%; animation-duration:10s;">💖</div>
+  <div class="heart" style="left:90%; animation-duration:12s;">💕</div>
+
+  <!-- Açılış -->
+  <div class="opening" id="opening">
+    <div class="opening-box">
+
+      <div class="small">
+        SANA SÖYLEMEK İSTEDİĞİM BİR ŞEY VAR...
+      </div>
+
+      <h1>Gülbahar ❤️</h1>
+
+      <div class="subtitle">
+        Bu sayfayı sadece senin için hazırladım.
+      </div>
+
+      <button class="start-btn" onclick="openSurprise()">
+        Sürprizi Aç 💕
+      </button>
+
+    </div>
+  </div>
+
+
+  <!-- Ana içerik -->
+  <div id="content">
+
+    <!-- İlk mesaj -->
+    <section>
+
+      <div class="title">
+        İyi ki varsın... ❤️
+      </div>
+
+      <div class="message">
+        Bazen bazı insanlara ne kadar değer verdiğini
+        kelimelerle anlatmak yetmez.
+
+        <br><br>
+
+        Ama bugün içimden geldi ve sana söylemek istedim...
+
+        <br><br>
+
+        <strong>
+          İyi ki varsın Gülbahar.
+          İyi ki hayatımdasın.
+        </strong>
+      </div>
+
+    </section>
+
+
+    <!-- Fotoğraflar -->
+    <section>
+
+      <div class="title">
+        Birlikte Güzel Anılar... 📸
+      </div>
+
+      <div class="message">
+        Bu fotoğraflar belki sadece birer fotoğraf...
+        Ama benim için her birinin ayrı bir anlamı var. ❤️
+      </div>
+
+      <div class="gallery">
+
+        <div class="photo">
+          <img src="foto1.jpg" alt="Gülbahar ile güzel bir anı">
+        </div>
+
+        <div class="photo">
+          <img src="foto2.jpg" alt="Güzel bir anı">
+        </div>
+
+        <div class="photo">
+          <img src="foto3.jpg" alt="Birlikte güzel bir an">
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- Duygusal bölüm -->
+    <section>
+
+      <div class="title">
+        Çünkü... 💗
+      </div>
+
+      <div class="message">
+
+        Hayatımıza giren herkesin bir sebebi vardır.
+
+        <br><br>
+
+        Bazıları gelir ve geçer...
+
+        <br>
+
+        Bazıları ise hayatımızda güzel bir iz bırakır.
+
+        <br><br>
+
+        Sen benim için o güzel izlerden birisin.
+
+        <br><br>
+
+        Varlığınla, gülüşünle, güzel kalbinle
+        hayatımı güzelleştirdiğin için teşekkür ederim.
+
+      </div>
+
+    </section>
+
+
+    <!-- Final -->
+    <section class="final">
+
+      <div class="final-message">
+
+        <div class="name">
+          Gülbahar ❤️
+        </div>
+
+        <p>
+          İyi ki varsınnn...
+        </p>
+
+        <p>
+          İyi ki hayatımdasın.
+        </p>
+
+        <p>
+          İyi ki benim en güzel "iyikim"sın. 🥹❤️
+        </p>
+
+        <div class="signature">
+          Bu küçük sürpriz sadece içimden geldiği için... ❤️
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+
+  <script>
+
+    function openSurprise() {
+
+      document.getElementById("opening").style.display = "none";
+
+      document.getElementById("content").style.display = "block";
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+    }
+
+    // Daha fazla uçuşan kalp oluştur
+    function createHeart() {
+
+      const heart = document.createElement("div");
+
+      heart.className = "heart";
+
+      const hearts = ["❤️", "💕", "💗", "💖", "💓"];
+
+      heart.innerHTML =
+        hearts[Math.floor(Math.random() * hearts.length)];
+
+      heart.style.left =
+        Math.random() * 100 + "%";
+
+      heart.style.animationDuration =
+        (6 + Math.random() * 8) + "s";
+
+      heart.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 14000);
+    }
+
+    setInterval(createHeart, 900);
+TR12 0001 2009 7020 0001 0105 16
+  </script>
+
+</body>
+      </html>
+    setInterval(createHeart, 900);
+
+  </script>
+
 </body>
 </html>
