@@ -1,0 +1,109 @@
+from pathlib import Path
+
+path = Path("/mnt/data/index.html")
+html = path.read_text(encoding="utf-8")
+
+# Insert the animation slide before "Neredeyse geldik"
+if 'id="escapeSlide"' not in html:
+    target = '''      <section class="slide">
+        <div class="card">
+          <div class="eyebrow">Neredeyse geldik</div>'''
+
+    insert = r'''      <section class="slide" id="escapeSlide">
+        <div class="card">
+          <div class="eyebrow">Küçük bir kaçış planı</div>
+          <h2>Seni kaçırmaya geldim 😄❤️</h2>
+
+          <div class="escape-scene" id="escapeScene">
+            <div class="moon"></div>
+
+            <div class="girl" aria-label="Kız karakter">
+              <div class="hair"></div>
+              <div class="head"></div>
+              <div class="body"></div>
+              <div class="leg1"></div>
+              <div class="leg2"></div>
+            </div>
+
+            <div class="car" aria-label="Araba">
+              <div class="car-top"></div>
+              <div class="window"></div>
+              <div class="car-body"></div>
+
+              <div class="boy" aria-label="Erkek karakter">
+                <div class="hair"></div>
+                <div class="head"></div>
+                <div class="body"></div>
+              </div>
+
+              <div class="wheel left"></div>
+              <div class="wheel right"></div>
+            </div>
+
+            <div class="mini-heart h1" style="left:48%;bottom:155px;">❤️</div>
+            <div class="mini-heart h2" style="left:57%;bottom:172px;">💕</div>
+            <div class="mini-heart h3" style="left:52%;bottom:195px;">❤️</div>
+          </div>
+
+          <div class="escape-caption" id="escapeCaption">
+            Hazırsan küçük kaçış planımız başlıyor… 😄
+          </div>
+
+          <button class="btn" id="escapeStartBtn">Kaçış Planını Başlat 🚗❤️</button>
+          <button class="btn nextBtn" id="escapeNextBtn" style="display:none;">Devam Et ❤️</button>
+        </div>
+      </section>
+
+''' + target
+
+    if target not in html:
+        raise RuntimeError("Animasyonun ekleneceği bölüm bulunamadı.")
+    html = html.replace(target, insert, 1)
+
+# Insert JS before updateUI()
+if "let escapePlayed = false;" not in html:
+    js = r'''
+    const escapeScene = document.getElementById("escapeScene");
+    const escapeStartBtn = document.getElementById("escapeStartBtn");
+    const escapeNextBtn = document.getElementById("escapeNextBtn");
+    const escapeCaption = document.getElementById("escapeCaption");
+    let escapePlayed = false;
+
+    if (escapeStartBtn) {
+      escapeStartBtn.addEventListener("click", () => {
+        if (escapePlayed) return;
+        escapePlayed = true;
+
+        escapeStartBtn.disabled = true;
+        escapeStartBtn.textContent = "Geliyorum… 🚗";
+        escapeCaption.textContent = "Araba geldi… şimdi kaçış zamanı 😄❤️";
+        escapeScene.classList.add("running");
+
+        setTimeout(() => {
+          escapeCaption.textContent = "Kız arabaya bindi 💕";
+        }, 1900);
+
+        setTimeout(() => {
+          escapeScene.classList.add("driving");
+          escapeCaption.textContent = "Ve birlikte uzaklaştılar… 🚗💨❤️";
+        }, 2900);
+
+        setTimeout(() => {
+          escapeStartBtn.style.display = "none";
+          escapeNextBtn.style.display = "block";
+          escapeCaption.textContent = "Şaka bir yana… gönlün nereye giderse ben de oraya ❤️";
+          burstHearts();
+        }, 4700);
+      });
+    }
+
+'''
+    html = html.replace("    updateUI();", js + "    updateUI();", 1)
+
+path.write_text(html, encoding="utf-8")
+
+print("Animasyon eklendi.")
+print("Slayt sayısı:", html.count('<section class="slide'))
+print("Animasyon sahnesi:", 'id="escapeSlide"' in html)
+print("Animasyon kodu:", "let escapePlayed = false;" in html)
+print(f"Dosya: {path}")
