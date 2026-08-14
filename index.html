@@ -1,109 +1,745 @@
-from pathlib import Path
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090909" />
+  <title>Sana Özel ❤️</title>
 
-path = Path("/mnt/data/index.html")
-html = path.read_text(encoding="utf-8")
+  <style>
+    :root{
+      --bg:#070707;
+      --card:rgba(255,255,255,.08);
+      --line:rgba(255,255,255,.14);
+      --text:#fff;
+      --soft:rgba(255,255,255,.76);
+      --red:#e50914;
+      --rose:#ff5577;
+    }
 
-# Insert the animation slide before "Neredeyse geldik"
-if 'id="escapeSlide"' not in html:
-    target = '''      <section class="slide">
-        <div class="card">
-          <div class="eyebrow">Neredeyse geldik</div>'''
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+      -webkit-tap-highlight-color:transparent;
+    }
 
-    insert = r'''      <section class="slide" id="escapeSlide">
-        <div class="card">
-          <div class="eyebrow">Küçük bir kaçış planı</div>
-          <h2>Seni kaçırmaya geldim 😄❤️</h2>
+    html,body{
+      width:100%;
+      height:100%;
+      overflow:hidden;
+      background:var(--bg);
+      color:var(--text);
+      font-family:Inter,"Segoe UI",Arial,sans-serif;
+    }
 
-          <div class="escape-scene" id="escapeScene">
-            <div class="moon"></div>
+    body{
+      background:
+        radial-gradient(circle at 50% 20%, rgba(229,9,20,.15), transparent 30%),
+        linear-gradient(180deg,#050505,#0b0b0b 55%,#101010);
+    }
 
-            <div class="girl" aria-label="Kız karakter">
-              <div class="hair"></div>
-              <div class="head"></div>
-              <div class="body"></div>
-              <div class="leg1"></div>
-              <div class="leg2"></div>
-            </div>
+    .app{
+      position:relative;
+      width:100%;
+      height:100svh;
+      overflow:hidden;
+      isolation:isolate;
+    }
 
-            <div class="car" aria-label="Araba">
-              <div class="car-top"></div>
-              <div class="window"></div>
-              <div class="car-body"></div>
+    .slides{
+      position:relative;
+      width:100%;
+      height:100%;
+    }
 
-              <div class="boy" aria-label="Erkek karakter">
-                <div class="hair"></div>
-                <div class="head"></div>
-                <div class="body"></div>
-              </div>
+    .slide{
+      position:absolute;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:
+        max(20px, env(safe-area-inset-top))
+        18px
+        max(28px, env(safe-area-inset-bottom));
+      opacity:0;
+      visibility:hidden;
+      transform:translateX(34px);
+      transition:opacity .42s ease, transform .42s ease, visibility .42s;
+    }
 
-              <div class="wheel left"></div>
-              <div class="wheel right"></div>
-            </div>
+    .slide.active{
+      opacity:1;
+      visibility:visible;
+      transform:translateX(0);
+    }
 
-            <div class="mini-heart h1" style="left:48%;bottom:155px;">❤️</div>
-            <div class="mini-heart h2" style="left:57%;bottom:172px;">💕</div>
-            <div class="mini-heart h3" style="left:52%;bottom:195px;">❤️</div>
+    .slide.exit{
+      opacity:0;
+      transform:translateX(-34px);
+    }
+
+    .card{
+      width:min(100%,520px);
+      max-height:calc(100svh - 46px);
+      overflow:auto;
+      padding:30px 22px 24px;
+      border-radius:28px;
+      border:1px solid var(--line);
+      background:var(--card);
+      box-shadow:0 26px 80px rgba(0,0,0,.45);
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+      text-align:center;
+    }
+
+    .intro-card{
+      width:min(100%,560px);
+      text-align:center;
+      padding:24px 18px;
+    }
+
+    .eyebrow{
+      margin-bottom:12px;
+      font-size:12px;
+      letter-spacing:3px;
+      text-transform:uppercase;
+      color:rgba(255,255,255,.6);
+    }
+
+    h1,h2{
+      line-height:1.06;
+      margin-bottom:16px;
+    }
+
+    h1{font-size:clamp(40px,11vw,72px);}
+    h2{font-size:clamp(30px,8vw,45px);}
+
+    p{
+      color:var(--soft);
+      font-size:clamp(16px,4.2vw,19px);
+      line-height:1.7;
+    }
+
+    .btn{
+      width:100%;
+      min-height:54px;
+      margin-top:24px;
+      border:0;
+      border-radius:999px;
+      padding:14px 20px;
+      background:#fff;
+      color:#111;
+      font-size:17px;
+      font-weight:800;
+      cursor:pointer;
+      box-shadow:0 12px 28px rgba(0,0,0,.25);
+      transition:transform .18s ease;
+    }
+
+    .btn:active{transform:scale(.98);}
+
+    /* Modern cinematic G intro */
+    .intro-stage{
+      position:relative;
+      height:280px;
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+      margin-bottom:14px;
+    }
+
+    .intro-glow{
+      position:absolute;
+      width:220px;
+      height:220px;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(229,9,20,.28), transparent 68%);
+      filter:blur(18px);
+      animation:glowPulse 2.6s ease-in-out infinite;
+    }
+
+    .big-g{
+      position:relative;
+      z-index:3;
+      font-size:clamp(150px,45vw,250px);
+      line-height:.8;
+      font-weight:950;
+      letter-spacing:-18px;
+      color:#e50914;
+      text-shadow:
+        0 0 18px rgba(229,9,20,.25),
+        0 0 50px rgba(229,9,20,.18);
+      transform:scale(.3);
+      opacity:0;
+      animation:gReveal 1.7s cubic-bezier(.22,.8,.25,1) .15s forwards;
+    }
+
+    .big-g::before,
+    .big-g::after{
+      content:"";
+      position:absolute;
+      top:-10%;
+      width:5px;
+      height:120%;
+      background:linear-gradient(180deg,transparent,#ff5a63,transparent);
+      filter:blur(1px);
+      opacity:0;
+      animation:lightSweep 1.5s ease .9s forwards;
+    }
+
+    .big-g::before{left:22%;}
+    .big-g::after{right:15%;}
+
+    .beam{
+      position:absolute;
+      top:50%;
+      left:50%;
+      width:460px;
+      height:3px;
+      transform:translate(-50%,-50%) rotate(-8deg) scaleX(0);
+      transform-origin:center;
+      background:linear-gradient(90deg,transparent,#e50914,#ff7580,transparent);
+      filter:blur(.2px);
+      opacity:.8;
+      animation:beamIn 1.4s ease 1s forwards;
+    }
+
+    .intro-title{
+      opacity:0;
+      transform:translateY(10px);
+      animation:titleIn .8s ease 1.55s forwards;
+    }
+
+    .intro-title strong{
+      display:block;
+      margin-bottom:8px;
+      font-size:clamp(22px,6vw,30px);
+      letter-spacing:.5px;
+    }
+
+    .intro-title span{
+      color:rgba(255,255,255,.62);
+      font-size:14px;
+      letter-spacing:2px;
+      text-transform:uppercase;
+    }
+
+    @keyframes gReveal{
+      0%{opacity:0;transform:scale(.3) rotateY(70deg);filter:blur(12px);}
+      55%{opacity:1;filter:blur(0);}
+      100%{opacity:1;transform:scale(1) rotateY(0);}
+    }
+
+    @keyframes lightSweep{
+      0%{opacity:0;transform:translateX(-30px)}
+      40%{opacity:1}
+      100%{opacity:0;transform:translateX(60px)}
+    }
+
+    @keyframes beamIn{
+      0%{transform:translate(-50%,-50%) rotate(-8deg) scaleX(0);opacity:0}
+      35%{opacity:1}
+      100%{transform:translate(-50%,-50%) rotate(-8deg) scaleX(1);opacity:0}
+    }
+
+    @keyframes titleIn{
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    @keyframes glowPulse{
+      0%,100%{transform:scale(.9);opacity:.65}
+      50%{transform:scale(1.08);opacity:1}
+    }
+
+    .quote-box{
+      margin:18px 0 4px;
+      padding:22px 18px;
+      border-radius:22px;
+      background:rgba(255,255,255,.92);
+      color:#171717;
+      font-family:Georgia,serif;
+      font-size:clamp(21px,5.5vw,27px);
+      font-style:italic;
+      line-height:1.55;
+      box-shadow:0 18px 46px rgba(0,0,0,.28);
+    }
+
+    .quote-mark{
+      display:block;
+      color:var(--red);
+      font-size:42px;
+      line-height:.8;
+      margin-bottom:8px;
+      font-style:normal;
+    }
+
+    .photo{
+      width:100%;
+      aspect-ratio:4/5;
+      margin:16px 0 12px;
+      overflow:hidden;
+      border-radius:24px;
+      border:1px solid var(--line);
+      background:
+        radial-gradient(circle at 50% 35%, rgba(229,9,20,.2), transparent 22%),
+        linear-gradient(145deg,#171717,#0b0b0b);
+      box-shadow:0 18px 50px rgba(0,0,0,.36);
+    }
+
+    .photo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .placeholder{
+      width:100%;
+      height:100%;
+      display:grid;
+      place-items:center;
+      padding:24px;
+      color:rgba(255,255,255,.65);
+      font-weight:700;
+      line-height:1.5;
+    }
+
+    .photo-label{
+      margin-top:8px;
+      color:rgba(255,255,255,.72);
+      font-size:15px;
+    }
+
+    .acrostic{
+      margin-top:18px;
+      display:grid;
+      gap:11px;
+      text-align:left;
+    }
+
+    .acro-line{
+      display:grid;
+      grid-template-columns:44px 1fr;
+      align-items:start;
+      gap:12px;
+      padding:14px 14px;
+      border-radius:18px;
+      background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.1);
+    }
+
+    .acro-letter{
+      display:grid;
+      place-items:center;
+      width:44px;
+      height:44px;
+      border-radius:14px;
+      background:var(--red);
+      color:#fff;
+      font-size:22px;
+      font-weight:900;
+      box-shadow:0 8px 22px rgba(229,9,20,.22);
+    }
+
+    .acro-text{
+      padding-top:3px;
+      color:rgba(255,255,255,.88);
+      font-size:16px;
+      line-height:1.5;
+    }
+
+    .final-heart{
+      font-size:72px;
+      margin:8px 0 14px;
+      animation:heartBeat 1.5s ease-in-out infinite;
+    }
+
+    @keyframes heartBeat{
+      0%,100%{transform:scale(1)}
+      50%{transform:scale(1.12)}
+    }
+
+    .final-message{
+      margin-top:18px;
+      padding:22px 18px;
+      border-radius:22px;
+      background:#fff;
+      color:#111;
+      font-size:clamp(22px,6vw,30px);
+      font-weight:900;
+      line-height:1.4;
+    }
+
+    .progress-wrap{
+      position:fixed;
+      left:50%;
+      bottom:max(12px, env(safe-area-inset-bottom));
+      transform:translateX(-50%);
+      z-index:30;
+      width:min(72%,360px);
+      height:5px;
+      border-radius:99px;
+      background:rgba(255,255,255,.12);
+      overflow:hidden;
+    }
+
+    .progress{
+      height:100%;
+      width:0;
+      background:linear-gradient(90deg,var(--red),#ff5c65);
+      border-radius:99px;
+      transition:width .32s ease;
+    }
+
+    .counter{
+      position:fixed;
+      top:max(14px, env(safe-area-inset-top));
+      right:15px;
+      z-index:30;
+      padding:7px 10px;
+      border-radius:999px;
+      background:rgba(0,0,0,.34);
+      border:1px solid rgba(255,255,255,.1);
+      font-size:12px;
+      color:rgba(255,255,255,.8);
+      backdrop-filter:blur(8px);
+    }
+
+    .music{
+      position:fixed;
+      top:max(14px, env(safe-area-inset-top));
+      left:15px;
+      z-index:30;
+      width:42px;
+      height:42px;
+      border:none;
+      border-radius:50%;
+      background:rgba(255,255,255,.92);
+      color:#111;
+      font-size:18px;
+      cursor:pointer;
+      box-shadow:0 8px 22px rgba(0,0,0,.25);
+    }
+
+    .heart{
+      position:fixed;
+      bottom:-40px;
+      pointer-events:none;
+      z-index:-1;
+      animation:floatHeart linear forwards;
+    }
+
+    @keyframes floatHeart{
+      0%{transform:translateY(0) rotate(0);opacity:0}
+      10%{opacity:.7}
+      100%{transform:translateY(-112vh) rotate(24deg);opacity:0}
+    }
+
+    @media (max-height:690px){
+      .card{padding:22px 18px 20px;}
+      .intro-stage{height:210px;}
+      .photo{max-height:310px;}
+      p{line-height:1.55;}
+      .btn{margin-top:18px;}
+    }
+  </style>
+</head>
+
+<body>
+
+  <!--
+    KİŞİSELLEŞTİRME
+    1) "SEVGİLİNİN ADI" yazılarını değiştir.
+    2) "ARKADAŞININ ADI" yazısını değiştir.
+    3) foto1.jpg, foto2.jpg, foto3.jpg dosyalarını aynı klasöre koy.
+    4) İstersen muzik.mp3 ekle.
+    5) Akrostişi kızın gerçek adına göre daha sonra birlikte düzenleyebiliriz.
+  -->
+
+  <audio id="bgMusic" loop>
+    <source src="muzik.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="app">
+    <button class="music" id="musicBtn" aria-label="Müziği aç veya kapat">♪</button>
+    <div class="counter" id="counter">1 / 8</div>
+
+    <div class="slides">
+
+      <!-- 1: Modern cinematic G intro -->
+      <section class="slide active">
+        <div class="intro-card">
+          <div class="intro-stage">
+            <div class="intro-glow"></div>
+            <div class="beam"></div>
+            <div class="big-g">G</div>
           </div>
 
-          <div class="escape-caption" id="escapeCaption">
-            Hazırsan küçük kaçış planımız başlıyor… 😄
+          <div class="intro-title">
+            <strong>Sana özel bir hikâye başlıyor.</strong>
+            <span>Biraz sevgi, biraz anı, tamamen sen</span>
           </div>
 
-          <button class="btn" id="escapeStartBtn">Kaçış Planını Başlat 🚗❤️</button>
-          <button class="btn nextBtn" id="escapeNextBtn" style="display:none;">Devam Et ❤️</button>
+          <button class="btn nextBtn">Başlat ❤️</button>
         </div>
       </section>
 
-''' + target
+      <!-- 2: Güzel söz -->
+      <section class="slide">
+        <div class="card">
+          <div class="eyebrow">Sana söylemek istediğim</div>
+          <h2>Bazen bir insan gelir…</h2>
 
-    if target not in html:
-        raise RuntimeError("Animasyonun ekleneceği bölüm bulunamadı.")
-    html = html.replace(target, insert, 1)
+          <div class="quote-box">
+            <span class="quote-mark">“</span>
+            Ve bütün sıradan günleri, hatırlamaya değer anılara dönüştürür.
+          </div>
 
-# Insert JS before updateUI()
-if "let escapePlayed = false;" not in html:
-    js = r'''
-    const escapeScene = document.getElementById("escapeScene");
-    const escapeStartBtn = document.getElementById("escapeStartBtn");
-    const escapeNextBtn = document.getElementById("escapeNextBtn");
-    const escapeCaption = document.getElementById("escapeCaption");
-    let escapePlayed = false;
+          <p style="margin-top:18px;">
+            Sen benim için tam olarak böylesin.
+          </p>
 
-    if (escapeStartBtn) {
-      escapeStartBtn.addEventListener("click", () => {
-        if (escapePlayed) return;
-        escapePlayed = true;
+          <button class="btn nextBtn">Devam Et ❤️</button>
+        </div>
+      </section>
 
-        escapeStartBtn.disabled = true;
-        escapeStartBtn.textContent = "Geliyorum… 🚗";
-        escapeCaption.textContent = "Araba geldi… şimdi kaçış zamanı 😄❤️";
-        escapeScene.classList.add("running");
+      <!-- 3: Fotoğraf 1 -->
+      <section class="slide">
+        <div class="card">
+          <div class="eyebrow">Bizden bir anı</div>
+          <h2>İyi ki tanışmışız</h2>
 
-        setTimeout(() => {
-          escapeCaption.textContent = "Kız arabaya bindi 💕";
-        }, 1900);
+          <div class="photo">
+            <img src="foto1.jpg" alt="Birlikte fotoğraf 1"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+            <div class="placeholder" style="display:none;">
+              Buraya foto1.jpg gelecek 📷
+            </div>
+          </div>
 
-        setTimeout(() => {
-          escapeScene.classList.add("driving");
-          escapeCaption.textContent = "Ve birlikte uzaklaştılar… 🚗💨❤️";
-        }, 2900);
+          <div class="photo-label">
+            Bazı anlar fotoğrafa sığar, hissettirdikleri sığmaz. ❤️
+          </div>
 
-        setTimeout(() => {
-          escapeStartBtn.style.display = "none";
-          escapeNextBtn.style.display = "block";
-          escapeCaption.textContent = "Şaka bir yana… gönlün nereye giderse ben de oraya ❤️";
-          burstHearts();
-        }, 4700);
-      });
+          <button class="btn nextBtn">Devam Et ❤️</button>
+        </div>
+      </section>
+
+      <!-- 4: Fotoğraf 2 -->
+      <section class="slide">
+        <div class="card">
+          <div class="eyebrow">Bir başka güzel an</div>
+          <h2>Gülüşün yeter</h2>
+
+          <div class="photo">
+            <img src="foto2.jpg" alt="Birlikte fotoğraf 2"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+            <div class="placeholder" style="display:none;">
+              Buraya foto2.jpg gelecek 📷
+            </div>
+          </div>
+
+          <div class="photo-label">
+            En sevdiğim manzaralardan biri: senin mutlu olduğun bir an.
+          </div>
+
+          <button class="btn nextBtn">Bir Sonraki ❤️</button>
+        </div>
+      </section>
+
+      <!-- 5: Fotoğraf 3 -->
+      <section class="slide">
+        <div class="card">
+          <div class="eyebrow">Daha nice anılara</div>
+          <h2>Hikâyemizin devamına…</h2>
+
+          <div class="photo">
+            <img src="foto3.jpg" alt="Birlikte fotoğraf 3"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+            <div class="placeholder" style="display:none;">
+              Buraya foto3.jpg gelecek 📷
+            </div>
+          </div>
+
+          <div class="photo-label">
+            En güzel fotoğraflarımız henüz çekilmemiş olanlar olsun. ✨
+          </div>
+
+          <button class="btn nextBtn">Devam Et ❤️</button>
+        </div>
+      </section>
+
+      <!-- 6: Akrostiş -->
+      <section class="slide">
+        <div class="card">
+          <div class="eyebrow">Adına küçük bir dokunuş</div>
+          <h2>G ile başlayan bir akrostiş ❤️</h2>
+
+          <div class="acrostic">
+            <div class="acro-line">
+              <div class="acro-letter">G</div>
+              <div class="acro-text">Gülüşün, en sıradan günü bile güzelleştirmeye yetiyor.</div>
+            </div>
+
+            <div class="acro-line">
+              <div class="acro-letter">Ü</div>
+              <div class="acro-text">Üzerimde bıraktığın en güzel iz, içtenliğin.</div>
+            </div>
+
+            <div class="acro-line">
+              <div class="acro-letter">Z</div>
+              <div class="acro-text">Zaman seninle geçince biraz daha hızlı, biraz daha güzel.</div>
+            </div>
+
+            <div class="acro-line">
+              <div class="acro-letter">E</div>
+              <div class="acro-text">En güzel tesadüflerden biri, yollarımızın kesişmesi.</div>
+            </div>
+
+            <div class="acro-line">
+              <div class="acro-letter">L</div>
+              <div class="acro-text">Layık olduğun bütün güzellikler hep seni bulsun.</div>
+            </div>
+          </div>
+
+          <button class="btn nextBtn">Devam Et ❤️</button>
+        </div>
+      </section>
+
+      <!-- 7: Güzel söz -->
+      <section class="slide">
+        <div class="card">
+          <div class="eyebrow">Sonlara yaklaşırken</div>
+          <h2>Bir şey daha…</h2>
+
+          <div class="quote-box">
+            <span class="quote-mark">“</span>
+            Seni sevmek, hayatın güzel tarafını biraz daha fazla görmek gibi.
+          </div>
+
+          <p style="margin-top:18px;">
+            Ve ben bu güzel tarafı seninle paylaşmayı seviyorum.
+          </p>
+
+          <button class="btn nextBtn">Son Sürpriz ❤️</button>
+        </div>
+      </section>
+
+      <!-- 8: Final -->
+      <section class="slide">
+        <div class="card">
+          <div class="eyebrow">Sadece senin için</div>
+          <div class="final-heart">❤️</div>
+          <h2>SEVGİLİNİN ADI</h2>
+
+          <div class="final-message">
+            İyi ki varsın.<br>
+            İyi ki hayatımdasın.<br>
+            İyi ki sen. ❤️
+          </div>
+
+          <p style="margin-top:20px;">
+            — ARKADAŞININ ADI
+          </p>
+
+          <button class="btn" id="restartBtn">Baştan İzle ↻</button>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress" id="progress"></div>
+    </div>
+  </div>
+
+  <script>
+    const slides = [...document.querySelectorAll(".slide")];
+    const nextButtons = [...document.querySelectorAll(".nextBtn")];
+    const progress = document.getElementById("progress");
+    const counter = document.getElementById("counter");
+    const restartBtn = document.getElementById("restartBtn");
+
+    const music = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+
+    let current = 0;
+    let musicPlaying = false;
+
+    function updateUI(){
+      counter.textContent = `${current + 1} / ${slides.length}`;
+      progress.style.width = `${((current + 1) / slides.length) * 100}%`;
     }
 
-'''
-    html = html.replace("    updateUI();", js + "    updateUI();", 1)
+    function showSlide(index){
+      if(index < 0 || index >= slides.length) return;
 
-path.write_text(html, encoding="utf-8")
+      const old = slides[current];
+      old.classList.remove("active");
+      old.classList.add("exit");
 
-print("Animasyon eklendi.")
-print("Slayt sayısı:", html.count('<section class="slide'))
-print("Animasyon sahnesi:", 'id="escapeSlide"' in html)
-print("Animasyon kodu:", "let escapePlayed = false;" in html)
-print(f"Dosya: {path}")
+      setTimeout(() => old.classList.remove("exit"), 450);
+
+      current = index;
+      slides[current].classList.add("active");
+      updateUI();
+
+      if(current === slides.length - 1){
+        burstHearts();
+      }
+    }
+
+    nextButtons.forEach(btn => {
+      btn.addEventListener("click", () => showSlide(current + 1));
+    });
+
+    restartBtn.addEventListener("click", () => {
+      slides[current].classList.remove("active");
+      current = 0;
+      slides[current].classList.add("active");
+      updateUI();
+    });
+
+    musicBtn.addEventListener("click", async () => {
+      try{
+        if(!musicPlaying){
+          await music.play();
+          musicPlaying = true;
+          musicBtn.textContent = "❚❚";
+        }else{
+          music.pause();
+          musicPlaying = false;
+          musicBtn.textContent = "♪";
+        }
+      }catch(e){
+        alert("Müzik için aynı klasöre muzik.mp3 ekleyebilirsin.");
+      }
+    });
+
+    function createHeart(){
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = Math.random() > .5 ? "❤️" : "💕";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (15 + Math.random() * 23) + "px";
+      heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7600);
+    }
+
+    function burstHearts(){
+      for(let i = 0; i < 26; i++){
+        setTimeout(createHeart, i * 70);
+      }
+    }
+
+    setInterval(() => {
+      if(document.visibilityState === "visible") createHeart();
+    }, 2400);
+
+    updateUI();
+  </script>
+</body>
+</html>
