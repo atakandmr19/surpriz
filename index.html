@@ -8,13 +8,13 @@
 
   <style>
     :root{
-      --bg:#070707;
-      --card:rgba(255,255,255,.08);
-      --line:rgba(255,255,255,.14);
-      --text:#fff;
-      --soft:rgba(255,255,255,.76);
-      --red:#e50914;
-      --rose:#ff5577;
+      --bg:#ffdbe8;
+      --card:rgba(255,255,255,.42);
+      --line:rgba(255,255,255,.35);
+      --text:#ffffff;
+      --soft:rgba(255,255,255,.88);
+      --red:#ff4f7a;
+      --rose:#ff82a7;
     }
 
     *{
@@ -35,8 +35,43 @@
 
     body{
       background:
-        radial-gradient(circle at 50% 20%, rgba(229,9,20,.15), transparent 30%),
-        linear-gradient(180deg,#050505,#0b0b0b 55%,#101010);
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.55), transparent 22%),
+        radial-gradient(circle at 80% 25%, rgba(255,214,228,.75), transparent 24%),
+        radial-gradient(circle at 50% 80%, rgba(255,190,210,.55), transparent 26%),
+        linear-gradient(180deg,#ffbdd3 0%, #ff9dbd 48%, #ffc9dc 100%);
+    }
+
+
+    body::before{
+      content:"❤️ 🌹 💖 🌷 ✨ 💕 🌹 💘 ✨ 🌸 ❤️ 💐 💞 🌹 ✨ 💝 🌷 ❤️ 💕 🌸 ✨";
+      position:fixed;
+      inset:0;
+      z-index:-2;
+      display:grid;
+      place-items:center;
+      padding:22px;
+      text-align:center;
+      font-size:30px;
+      line-height:2.15;
+      letter-spacing:12px;
+      opacity:.28;
+      pointer-events:none;
+      word-break:break-word;
+      overflow:hidden;
+      filter:drop-shadow(0 3px 6px rgba(255,255,255,.18));
+    }
+
+    body::after{
+      content:"";
+      position:fixed;
+      inset:0;
+      z-index:-1;
+      pointer-events:none;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255,255,255,.28), transparent 18%),
+        radial-gradient(circle at 90% 15%, rgba(255,255,255,.2), transparent 18%),
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,.24), transparent 20%),
+        radial-gradient(circle at 80% 75%, rgba(255,255,255,.18), transparent 20%);
     }
 
     .app{
@@ -87,7 +122,7 @@
       padding:30px 22px 24px;
       border-radius:28px;
       border:1px solid var(--line);
-      background:var(--card);
+      background:rgba(255,255,255,.28);
       box-shadow:0 26px 80px rgba(0,0,0,.45);
       backdrop-filter:blur(18px);
       -webkit-backdrop-filter:blur(18px);
@@ -129,8 +164,8 @@
       border:0;
       border-radius:999px;
       padding:14px 20px;
-      background:#fff;
-      color:#111;
+      background:rgba(255,255,255,.96);
+      color:#a13058;
       font-size:17px;
       font-weight:800;
       cursor:pointer;
@@ -140,125 +175,12 @@
 
     .btn:active{transform:scale(.98);}
 
-    /* Modern cinematic G intro */
-    .intro-stage{
-      position:relative;
-      height:280px;
-      display:grid;
-      place-items:center;
-      overflow:hidden;
-      margin-bottom:14px;
-    }
-
-    .intro-glow{
-      position:absolute;
-      width:220px;
-      height:220px;
-      border-radius:50%;
-      background:radial-gradient(circle, rgba(229,9,20,.28), transparent 68%);
-      filter:blur(18px);
-      animation:glowPulse 2.6s ease-in-out infinite;
-    }
-
-    .big-g{
-      position:relative;
-      z-index:3;
-      font-size:clamp(150px,45vw,250px);
-      line-height:.8;
-      font-weight:950;
-      letter-spacing:-18px;
-      color:#e50914;
-      text-shadow:
-        0 0 18px rgba(229,9,20,.25),
-        0 0 50px rgba(229,9,20,.18);
-      transform:scale(.3);
-      opacity:0;
-      animation:gReveal 1.7s cubic-bezier(.22,.8,.25,1) .15s forwards;
-    }
-
-    .big-g::before,
-    .big-g::after{
-      content:"";
-      position:absolute;
-      top:-10%;
-      width:5px;
-      height:120%;
-      background:linear-gradient(180deg,transparent,#ff5a63,transparent);
-      filter:blur(1px);
-      opacity:0;
-      animation:lightSweep 1.5s ease .9s forwards;
-    }
-
-    .big-g::before{left:22%;}
-    .big-g::after{right:15%;}
-
-    .beam{
-      position:absolute;
-      top:50%;
-      left:50%;
-      width:460px;
-      height:3px;
-      transform:translate(-50%,-50%) rotate(-8deg) scaleX(0);
-      transform-origin:center;
-      background:linear-gradient(90deg,transparent,#e50914,#ff7580,transparent);
-      filter:blur(.2px);
-      opacity:.8;
-      animation:beamIn 1.4s ease 1s forwards;
-    }
-
-    .intro-title{
-      opacity:0;
-      transform:translateY(10px);
-      animation:titleIn .8s ease 1.55s forwards;
-    }
-
-    .intro-title strong{
-      display:block;
-      margin-bottom:8px;
-      font-size:clamp(22px,6vw,30px);
-      letter-spacing:.5px;
-    }
-
-    .intro-title span{
-      color:rgba(255,255,255,.62);
-      font-size:14px;
-      letter-spacing:2px;
-      text-transform:uppercase;
-    }
-
-    @keyframes gReveal{
-      0%{opacity:0;transform:scale(.3) rotateY(70deg);filter:blur(12px);}
-      55%{opacity:1;filter:blur(0);}
-      100%{opacity:1;transform:scale(1) rotateY(0);}
-    }
-
-    @keyframes lightSweep{
-      0%{opacity:0;transform:translateX(-30px)}
-      40%{opacity:1}
-      100%{opacity:0;transform:translateX(60px)}
-    }
-
-    @keyframes beamIn{
-      0%{transform:translate(-50%,-50%) rotate(-8deg) scaleX(0);opacity:0}
-      35%{opacity:1}
-      100%{transform:translate(-50%,-50%) rotate(-8deg) scaleX(1);opacity:0}
-    }
-
-    @keyframes titleIn{
-      to{opacity:1;transform:translateY(0)}
-    }
-
-    @keyframes glowPulse{
-      0%,100%{transform:scale(.9);opacity:.65}
-      50%{transform:scale(1.08);opacity:1}
-    }
-
     .quote-box{
       margin:18px 0 4px;
       padding:22px 18px;
       border-radius:22px;
-      background:rgba(255,255,255,.92);
-      color:#171717;
+      background:rgba(255,255,255,.96);
+      color:#8f2e55;
       font-family:Georgia,serif;
       font-size:clamp(21px,5.5vw,27px);
       font-style:italic;
@@ -283,8 +205,8 @@
       border-radius:24px;
       border:1px solid var(--line);
       background:
-        radial-gradient(circle at 50% 35%, rgba(229,9,20,.2), transparent 22%),
-        linear-gradient(145deg,#171717,#0b0b0b);
+        radial-gradient(circle at 50% 35%, rgba(255,255,255,.45), transparent 22%),
+        linear-gradient(145deg,#ffc6d8,#ffacc8);
       box-shadow:0 18px 50px rgba(0,0,0,.36);
     }
 
@@ -350,6 +272,32 @@
       line-height:1.5;
     }
 
+
+    .acrostic.reveal .acro-line{
+      opacity:0;
+      transform:translateY(16px) scale(.98);
+      animation:acroReveal .58s ease forwards;
+    }
+
+    .acrostic.reveal .acro-line:nth-child(1){animation-delay:.12s;}
+    .acrostic.reveal .acro-line:nth-child(2){animation-delay:.72s;}
+    .acrostic.reveal .acro-line:nth-child(3){animation-delay:1.32s;}
+    .acrostic.reveal .acro-line:nth-child(4){animation-delay:1.92s;}
+    .acrostic.reveal .acro-line:nth-child(5){animation-delay:2.52s;}
+
+    @keyframes acroReveal{
+      0%{
+        opacity:0;
+        transform:translateY(16px) scale(.98);
+        filter:blur(4px);
+      }
+      100%{
+        opacity:1;
+        transform:translateY(0) scale(1);
+        filter:blur(0);
+      }
+    }
+
     .final-heart{
       font-size:72px;
       margin:8px 0 14px;
@@ -365,8 +313,8 @@
       margin-top:18px;
       padding:22px 18px;
       border-radius:22px;
-      background:#fff;
-      color:#111;
+      background:rgba(255,255,255,.96);
+      color:#8f2951;
       font-size:clamp(22px,6vw,30px);
       font-weight:900;
       line-height:1.4;
@@ -388,7 +336,7 @@
     .progress{
       height:100%;
       width:0;
-      background:linear-gradient(90deg,var(--red),#ff5c65);
+      background:linear-gradient(90deg,#ff5f8c,#ff8eb0);
       border-radius:99px;
       transition:width .32s ease;
     }
@@ -400,10 +348,10 @@
       z-index:30;
       padding:7px 10px;
       border-radius:999px;
-      background:rgba(0,0,0,.34);
+      background:rgba(255,255,255,.42);
       border:1px solid rgba(255,255,255,.1);
       font-size:12px;
-      color:rgba(255,255,255,.8);
+      color:#a3365e;
       backdrop-filter:blur(8px);
     }
 
@@ -417,10 +365,42 @@
       border:none;
       border-radius:50%;
       background:rgba(255,255,255,.92);
-      color:#111;
+      color:#a13058;
       font-size:18px;
       cursor:pointer;
       box-shadow:0 8px 22px rgba(0,0,0,.25);
+    }
+
+
+    .sparkle-layer{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:40;
+      overflow:hidden;
+    }
+
+    .sparkle{
+      position:absolute;
+      font-size:18px;
+      opacity:0;
+      animation:sparklePop .9s ease forwards;
+      filter:drop-shadow(0 0 10px rgba(255,255,255,.9));
+    }
+
+    @keyframes sparklePop{
+      0%{
+        opacity:0;
+        transform:translateY(10px) scale(.4) rotate(0deg);
+      }
+      35%{
+        opacity:1;
+        transform:translateY(0) scale(1) rotate(12deg);
+      }
+      100%{
+        opacity:0;
+        transform:translateY(-22px) scale(1.45) rotate(24deg);
+      }
     }
 
     .heart{
@@ -439,7 +419,6 @@
 
     @media (max-height:690px){
       .card{padding:22px 18px 20px;}
-      .intro-stage{height:210px;}
       .photo{max-height:310px;}
       p{line-height:1.55;}
       .btn{margin-top:18px;}
@@ -453,7 +432,7 @@
     KİŞİSELLEŞTİRME
     1) "SEVGİLİNİN ADI" yazılarını değiştir.
     2) "ARKADAŞININ ADI" yazısını değiştir.
-    3) foto1.jpg, foto2.jpg, foto3.jpg dosyalarını aynı klasöre koy.
+    3) foto1.jpeg, foto2.jpeg, foto3.jpeg dosyalarını aynı klasöre koy.
     4) İstersen muzik.mp3 ekle.
     5) Akrostişi kızın gerçek adına göre daha sonra birlikte düzenleyebiliriz.
   -->
@@ -463,31 +442,14 @@
   </audio>
 
   <div class="app">
+    <div class="sparkle-layer" id="sparkleLayer"></div>
     <button class="music" id="musicBtn" aria-label="Müziği aç veya kapat">♪</button>
-    <div class="counter" id="counter">1 / 8</div>
+    <div class="counter" id="counter">1 / 7</div>
 
     <div class="slides">
 
-      <!-- 1: Modern cinematic G intro -->
-      <section class="slide active">
-        <div class="intro-card">
-          <div class="intro-stage">
-            <div class="intro-glow"></div>
-            <div class="beam"></div>
-            <div class="big-g">G</div>
-          </div>
-
-          <div class="intro-title">
-            <strong>Sana özel bir hikâye başlıyor.</strong>
-            <span>Biraz sevgi, biraz anı, tamamen sen</span>
-          </div>
-
-          <button class="btn nextBtn">Başlat ❤️</button>
-        </div>
-      </section>
-
       <!-- 2: Güzel söz -->
-      <section class="slide">
+      <section class="slide active">
         <div class="card">
           <div class="eyebrow">Sana söylemek istediğim</div>
           <h2>Bazen bir insan gelir…</h2>
@@ -512,10 +474,10 @@
           <h2>İyi ki tanışmışız</h2>
 
           <div class="photo">
-            <img src="foto1.jpg" alt="Birlikte fotoğraf 1"
+            <img src="foto1.jpeg" alt="Birlikte fotoğraf 1"
               onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
             <div class="placeholder" style="display:none;">
-              Buraya foto1.jpg gelecek 📷
+              Buraya foto1.jpeg gelecek 📷
             </div>
           </div>
 
@@ -534,10 +496,10 @@
           <h2>Gülüşün yeter</h2>
 
           <div class="photo">
-            <img src="foto2.jpg" alt="Birlikte fotoğraf 2"
+            <img src="foto2.jpeg" alt="Birlikte fotoğraf 2"
               onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
             <div class="placeholder" style="display:none;">
-              Buraya foto2.jpg gelecek 📷
+              Buraya foto2.jpeg gelecek 📷
             </div>
           </div>
 
@@ -556,10 +518,10 @@
           <h2>Hikâyemizin devamına…</h2>
 
           <div class="photo">
-            <img src="foto3.jpg" alt="Birlikte fotoğraf 3"
+            <img src="foto3.jpeg" alt="Birlikte fotoğraf 3"
               onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
             <div class="placeholder" style="display:none;">
-              Buraya foto3.jpg gelecek 📷
+              Buraya foto3.jpeg gelecek 📷
             </div>
           </div>
 
@@ -572,12 +534,12 @@
       </section>
 
       <!-- 6: Akrostiş -->
-      <section class="slide">
+      <section class="slide" id="acrosticSlide">
         <div class="card">
           <div class="eyebrow">Adına küçük bir dokunuş</div>
           <h2>G ile başlayan bir akrostiş ❤️</h2>
 
-          <div class="acrostic">
+          <div class="acrostic" id="acrosticBox">
             <div class="acro-line">
               <div class="acro-letter">G</div>
               <div class="acro-text">Gülüşün, en sıradan günü bile güzelleştirmeye yetiyor.</div>
@@ -661,12 +623,41 @@
     const progress = document.getElementById("progress");
     const counter = document.getElementById("counter");
     const restartBtn = document.getElementById("restartBtn");
+    const acrosticSlide = document.getElementById("acrosticSlide");
+    const acrosticBox = document.getElementById("acrosticBox");
 
+    const sparkleLayer = document.getElementById("sparkleLayer");
     const music = document.getElementById("bgMusic");
     const musicBtn = document.getElementById("musicBtn");
 
     let current = 0;
     let musicPlaying = false;
+
+
+    function createSparkle(x, y){
+      if(!sparkleLayer) return;
+      const sparkle = document.createElement("div");
+      sparkle.className = "sparkle";
+      sparkle.textContent = ["✨","💖","💕","🌹","💫"][Math.floor(Math.random() * 5)];
+      sparkle.style.left = x + "px";
+      sparkle.style.top = y + "px";
+      sparkle.style.fontSize = (14 + Math.random() * 16) + "px";
+      sparkleLayer.appendChild(sparkle);
+      setTimeout(() => sparkle.remove(), 950);
+    }
+
+    function sparkleBurst(){
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      for(let i = 0; i < 24; i++){
+        setTimeout(() => {
+          createSparkle(
+            Math.random() * width,
+            80 + Math.random() * (height - 160)
+          );
+        }, i * 22);
+      }
+    }
 
     function updateUI(){
       counter.textContent = `${current + 1} / ${slides.length}`;
@@ -684,6 +675,14 @@
 
       current = index;
       slides[current].classList.add("active");
+      sparkleBurst();
+
+      if (slides[current] === acrosticSlide && acrosticBox) {
+        acrosticBox.classList.remove("reveal");
+        void acrosticBox.offsetWidth;
+        acrosticBox.classList.add("reveal");
+      }
+
       updateUI();
 
       if(current === slides.length - 1){
@@ -699,6 +698,8 @@
       slides[current].classList.remove("active");
       current = 0;
       slides[current].classList.add("active");
+      if (acrosticBox) acrosticBox.classList.remove("reveal");
+      sparkleBurst();
       updateUI();
     });
 
